@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!--
-  MÁQUINA DE REUNIÕES · VSL + Aplicação — VARIANTE B (teste de conversão)
+  MÁQUINA DE REUNIÕES · VSL + Aplicação — VARIANTE VSL_3 (teste de conversão)
   Estrutura inspirada em go.soshallwe.co/grow-vsl/v2 (página longa, escura):
     1. Barra do topo + filtro de público + headline em dois tons + VSL + 2 CTAs
     2. Formulário de aplicação logo abaixo do vídeo
@@ -13,7 +13,7 @@
   formulário no CRM ("[VSL] Agendamento"), mesma agenda e mesma página de obrigado
   (/vsl/obrigado/). O script da aplicação é cópia fiel do da /vsl/ — mudou lá,
   replique aqui. Os leads chegam com landing_page = URL desta página e o dataLayer
-  leva variante = 'vsl-b', para separar o resultado do teste.
+  leva variante = 'vsl_3', para separar o resultado do teste.
 
   Toda prova e todo número desta página vêm da /vsl/, da home e da base de cases
   da XPN. Nada foi inventado.
@@ -981,7 +981,7 @@ body.com-barra{padding-bottom:84px}
   function soDigitos(t) { return String(t || '').replace(/\D/g, '').replace(/^55(?=\d{10,11}$)/, ''); }
   function letra(i) { return String.fromCharCode(65 + i); }
   function progresso() { bar.style.width = Math.round(Math.min(passo, total) / total * 100) + '%'; }
-  function push(ev) { try { window.dataLayer = window.dataLayer || []; ev.funil = CONFIG.FUNIL; ev.variante = 'vsl-b'; window.dataLayer.push(ev); } catch (e) {} }
+  function push(ev) { try { window.dataLayer = window.dataLayer || []; ev.funil = CONFIG.FUNIL; ev.variante = 'vsl_3'; window.dataLayer.push(ev); } catch (e) {} }
   function rolarParaForm() {
     var r = appBox.getBoundingClientRect();
     if (r.top < 0 || r.top > window.innerHeight * 0.5) document.getElementById('aplicar').scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -1476,7 +1476,7 @@ body.com-barra{padding-bottom:84px}
   document.addEventListener('click', function (e) {
     var a = e.target.closest && e.target.closest('[data-cta]');
     if (!a) return;
-    try { window.dataLayer = window.dataLayer || []; window.dataLayer.push({ event: 'cta_click', funil: 'vsl_aplicacao', variante: 'vsl-b', posicao: a.getAttribute('data-cta') }); } catch (err) {}
+    try { window.dataLayer = window.dataLayer || []; window.dataLayer.push({ event: 'cta_click', funil: 'vsl_aplicacao', variante: 'vsl_3', posicao: a.getAttribute('data-cta') }); } catch (err) {}
   });
 })();
 </script>

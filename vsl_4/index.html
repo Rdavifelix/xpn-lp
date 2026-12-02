@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!--
-  MÁQUINA DE REUNIÕES · VSL + Aplicação — VARIANTE C (teste de conversão)
+  MÁQUINA DE REUNIÕES · VSL + Aplicação — VARIANTE VSL_4 (teste de conversão)
   Estrutura inspirada em infopros.io/doneforyouwebinar-page (página curta, clara,
   centralizada, com números gigantes):
     1. Selo de público + headline de oferta em dois tons + sub + VSL emoldurada + CTA
@@ -12,7 +12,7 @@
   formulário no CRM ("[VSL] Agendamento"), mesma agenda e mesma página de obrigado
   (/vsl/obrigado/). O script da aplicação é cópia fiel do da /vsl/ — mudou lá,
   replique aqui. Os leads chegam com landing_page = URL desta página e o dataLayer
-  leva variante = 'vsl-c', para separar o resultado do teste.
+  leva variante = 'vsl_4', para separar o resultado do teste.
 
   Toda prova e todo número desta página vêm da /vsl/, da home e da base de cases
   da XPN. Nada foi inventado. Onde a referência usa prints de dashboard, aqui há
@@ -689,7 +689,7 @@ h1 .risco::after{content:"";position:absolute;left:-2%;right:-2%;bottom:-.1em;he
   function soDigitos(t) { return String(t || '').replace(/\D/g, '').replace(/^55(?=\d{10,11}$)/, ''); }
   function letra(i) { return String.fromCharCode(65 + i); }
   function progresso() { bar.style.width = Math.round(Math.min(passo, total) / total * 100) + '%'; }
-  function push(ev) { try { window.dataLayer = window.dataLayer || []; ev.funil = CONFIG.FUNIL; ev.variante = 'vsl-c'; window.dataLayer.push(ev); } catch (e) {} }
+  function push(ev) { try { window.dataLayer = window.dataLayer || []; ev.funil = CONFIG.FUNIL; ev.variante = 'vsl_4'; window.dataLayer.push(ev); } catch (e) {} }
   function rolarParaForm() {
     var r = appBox.getBoundingClientRect();
     if (r.top < 0 || r.top > window.innerHeight * 0.5) document.getElementById('aplicar').scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -1169,7 +1169,7 @@ h1 .risco::after{content:"";position:absolute;left:-2%;right:-2%;bottom:-.1em;he
 document.addEventListener('click', function (e) {
   var a = e.target.closest && e.target.closest('[data-cta]');
   if (!a) return;
-  try { window.dataLayer = window.dataLayer || []; window.dataLayer.push({ event: 'cta_click', funil: 'vsl_aplicacao', variante: 'vsl-c', posicao: a.getAttribute('data-cta') }); } catch (err) {}
+  try { window.dataLayer = window.dataLayer || []; window.dataLayer.push({ event: 'cta_click', funil: 'vsl_aplicacao', variante: 'vsl_4', posicao: a.getAttribute('data-cta') }); } catch (err) {}
 });
 </script>
 </body>
