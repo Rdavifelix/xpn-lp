@@ -1,0 +1,1176 @@
+<!DOCTYPE html>
+<!--
+  MÁQUINA DE REUNIÕES · VSL + Aplicação — VARIANTE C (teste de conversão)
+  Estrutura inspirada em infopros.io/doneforyouwebinar-page (página curta, clara,
+  centralizada, com números gigantes):
+    1. Selo de público + headline de oferta em dois tons + sub + VSL emoldurada + CTA
+    2. 3 números  3. O que você ganha (3 cards)  4. Um funil, um webinar (números em cadeia)
+    5. Resultados de clientes (cards com número gigante)  6. É para você / não é para você
+    7. Aplicação (formulário)  8. Depois de aplicar (passos)  9. Avisos + rodapé
+
+  O QUE É IGUAL À /vsl/ (controle): mesmo vídeo (VTurb), mesmo GTM e pixel, mesmo
+  formulário no CRM ("[VSL] Agendamento"), mesma agenda e mesma página de obrigado
+  (/vsl/obrigado/). O script da aplicação é cópia fiel do da /vsl/ — mudou lá,
+  replique aqui. Os leads chegam com landing_page = URL desta página e o dataLayer
+  leva variante = 'vsl-c', para separar o resultado do teste.
+
+  Toda prova e todo número desta página vêm da /vsl/, da home e da base de cases
+  da XPN. Nada foi inventado. Onde a referência usa prints de dashboard, aqui há
+  só o número: plugue os prints reais nos espaços marcados com "PRINT".
+-->
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<meta name="robots" content="noindex, nofollow" />
+<title>Aplicação · Máquina de Reuniões — XPN Digital</title>
+<meta name="description" content="A XPN monta a sua Máquina de Reuniões e você só precisa fechar as vendas. Assista ao vídeo e aplique para uma consultoria gratuita com um especialista." />
+<meta property="og:type" content="website" />
+<meta property="og:title" content="A gente monta a sua Máquina de Reuniões. Você só fecha as vendas." />
+<meta property="og:description" content="Consultoria gratuita com um especialista da Máquina de Reuniões. Para empresários que faturam R$20.000+ por mês." />
+<meta property="og:image" content="https://maquinadereunioes.com/images/fundadores-xpn.jpg" />
+<link rel="icon" type="image/png" sizes="256x256" href="../obrigado/assets/favicon.png" />
+<link rel="icon" type="image/png" sizes="32x32" href="../obrigado/assets/favicon-32.png" />
+<link rel="apple-touch-icon" href="../obrigado/assets/favicon.png" />
+
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-WBZLWJ8X');</script>
+<!-- End Google Tag Manager -->
+
+<!-- Meta Pixel — mesmo pixel e mesmo contrato da /typ_vsl: o GTM dispara o
+     PageView; se em 3s ele não tiver mandado (bloqueado), a página manda um. -->
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
+document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init','764164756172990');
+(function(){
+  function jaMandouPageView(){
+    try{
+      return performance.getEntriesByType('resource').some(function(r){
+        return r.name.indexOf('facebook.com/tr')>-1 && r.name.indexOf('ev=PageView')>-1;
+      });
+    }catch(e){ return true; }
+  }
+  setTimeout(function(){ if(!jaMandouPageView()) fbq('track','PageView'); },3000);
+})();
+</script>
+<noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=764164756172990&ev=PageView&noscript=1" /></noscript>
+<!-- End Meta Pixel -->
+
+<!-- VTurb SmartPlayer (mesmo vídeo da home) -->
+<script>!function(i,n){i._plt=i._plt||(n&&n.timeOrigin?n.timeOrigin+n.now():Date.now())}(window,performance);</script>
+<link rel="preload" href="https://scripts.converteai.net/b538529b-a043-41f8-96cc-3886a55667c2/players/6a03bcb82b686c56bf033ea1/v4/player.js" as="script">
+<link rel="preload" href="https://scripts.converteai.net/lib/js/smartplayer-wc/v4/smartplayer.js" as="script">
+<link rel="dns-prefetch" href="https://cdn.converteai.net">
+<link rel="dns-prefetch" href="https://scripts.converteai.net">
+<link rel="dns-prefetch" href="https://images.converteai.net">
+<link rel="dns-prefetch" href="https://api.vturb.com.br">
+<link rel="preconnect" href="https://crm.xpndigital.com" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+
+<style>
+:root{
+  --ink:#0d0e12; --ink-2:#3b3e47; --ink-3:#6f727c;
+  --bg:#fff; --tint:#fff5f7; --line:#eadfe2; --line-2:#e4e5ea;
+  --acc:#FE063B; --acc-2:#D80432; --acc-3:#A80327; --acc-soft:#ffe8ed;
+  --ok:#1f8f4e;
+  /* tema do formulário */
+  --f-card:#fff; --f-line:#e4e5ea; --f-ink:#0d0e12; --f-ink2:#3b3e47; --f-ink3:#6f727c;
+  --f-acc:#FE063B; --f-on-acc:#fff; --f-ring:rgba(254,6,59,.16); --f-track:#ffd3dc;
+  --f-op:#fff5f7; --f-op-line:#ffc4d0; --f-op-on:#ffe8ed;
+  --f-field:#fff; --f-field-line:#c9cacf; --f-err:#c20429;
+  --f-ok:#1f8f4e; --f-ok-bg:#eefaf2; --f-ok-line:#bfe8cc;
+  --f-warn:#9a4b00; --f-warn-bg:#fff4e5; --f-warn-line:#ffd59e;
+  --f-radius:22px; --f-shadow:0 30px 70px rgba(254,6,59,.14),0 2px 6px rgba(13,14,18,.05);
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--bg)}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{font-family:'Montserrat',system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased;line-height:1.5;overflow-x:hidden}
+img{max-width:100%;display:block}
+a{color:inherit}
+em{font-style:normal;color:var(--acc)}
+.wrap{width:100%;max-width:1120px;margin:0 auto;padding:0 20px}
+.bloco{padding:84px 0;text-align:center}
+.bloco.tint{background:var(--tint);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.kicker{margin:0;font-size:12.5px;font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:var(--acc)}
+.bloco h2{margin:14px auto 0;font-size:clamp(30px,5.2vw,54px);line-height:1.08;font-weight:900;letter-spacing:-.035em;max-width:980px;text-wrap:balance}
+.bloco .sub{margin:16px auto 0;font-size:18px;line-height:1.55;color:var(--ink-2);max-width:680px;text-wrap:pretty}
+
+/* CTA */
+.cta{display:inline-flex;align-items:center;justify-content:center;gap:12px;background:linear-gradient(180deg,#ff2d5b,var(--acc));color:#fff;font-size:21px;font-weight:800;letter-spacing:-.01em;padding:22px 42px;border-radius:14px;text-decoration:none;text-align:center;cursor:pointer;box-shadow:0 4px 0 var(--acc-3),0 18px 36px rgba(254,6,59,.3);transition:transform .12s,box-shadow .12s}
+.cta:hover,.cta:focus-visible{transform:translateY(-2px);box-shadow:0 6px 0 var(--acc-3),0 22px 42px rgba(254,6,59,.38)}
+.cta:active{transform:translateY(3px);box-shadow:0 1px 0 var(--acc-3),0 8px 18px rgba(254,6,59,.3)}
+.cta-nota{margin:18px 0 0;font-size:14.5px;color:var(--ink-3)}
+
+/* HERO */
+.hero{position:relative;padding:28px 0 60px;text-align:center;background:
+  radial-gradient(60% 55% at 50% 0%,rgba(254,6,59,.09),transparent 70%),
+  linear-gradient(rgba(13,14,18,.035) 1px,transparent 1px) 0 0/100% 76px,
+  linear-gradient(90deg,rgba(13,14,18,.035) 1px,transparent 1px) 0 0/76px 100%}
+.hero .wrap{display:flex;flex-direction:column;align-items:center}
+.selo{margin:0;display:inline-flex;align-items:center;gap:12px;background:#fff;border:1px solid var(--line-2);border-radius:999px;padding:9px 18px 9px 12px;font-size:14px;font-weight:700;box-shadow:0 2px 8px rgba(13,14,18,.05)}
+.selo i{width:10px;height:10px;border-radius:50%;background:var(--acc);box-shadow:0 0 0 5px var(--acc-soft);flex:none}
+h1{margin:20px 0 0;font-size:clamp(28px,5.6vw,58px);line-height:1.06;font-weight:900;letter-spacing:-.04em;max-width:1000px;text-wrap:balance}
+h1 .risco{position:relative;white-space:nowrap}
+h1 .risco::after{content:"";position:absolute;left:-2%;right:-2%;bottom:-.1em;height:.11em;border-radius:999px;background:var(--acc);transform:rotate(-1deg)}
+.hero-sub{margin:22px 0 0;font-size:clamp(16px,2vw,20px);line-height:1.5;color:var(--ink-2);max-width:760px;text-wrap:pretty}
+.hero-sub b{color:var(--ink);font-weight:700}
+.vsl{position:relative;width:100%;max-width:820px;margin:34px auto 0;background:#000;border:6px solid var(--acc);border-radius:20px;overflow:hidden;min-height:200px;box-shadow:0 0 0 10px rgba(254,6,59,.08),0 40px 90px rgba(254,6,59,.22)}
+.vsl vturb-smartplayer{display:block;margin:0 auto;width:100%}
+.vsl-note{margin:14px 0 0;font-size:14.5px;color:var(--ink-3)}
+.hero .cta{margin-top:26px}
+.tres{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;width:100%;max-width:900px;margin-top:56px}
+.tres div{background:#fff;border:1px solid var(--line-2);border-radius:18px;padding:26px 16px;box-shadow:0 10px 30px rgba(13,14,18,.05)}
+.tres b{display:block;font-size:clamp(34px,5vw,48px);font-weight:900;letter-spacing:-.04em;line-height:1}
+.tres span{display:block;margin-top:10px;font-size:14px;color:var(--ink-2);line-height:1.35}
+
+/* O QUE VOCÊ GANHA */
+.ganha{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:48px;text-align:left}
+.ganha article{background:#fff;border:1px solid var(--line-2);border-top:4px solid var(--acc);border-radius:18px;padding:28px 26px 30px;box-shadow:0 10px 30px rgba(13,14,18,.04)}
+.ganha .ico{width:52px;height:52px;border-radius:14px;background:var(--acc-soft);color:var(--acc);display:flex;align-items:center;justify-content:center}
+.ganha svg{width:24px;height:24px}
+.ganha h3{margin:20px 0 8px;font-size:21px;font-weight:500;letter-spacing:.01em;text-transform:uppercase;line-height:1.2}
+.ganha p{margin:0;font-size:16px;line-height:1.55;color:var(--ink-2)}
+
+/* CADEIA */
+.cadeia{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-top:44px}
+.cadeia div{position:relative;background:#fff;border:1px solid var(--line-2);border-radius:18px;padding:30px 10px;box-shadow:0 10px 30px rgba(13,14,18,.05)}
+.cadeia div + div::before{content:"";position:absolute;left:-13px;top:50%;width:13px;height:1px;background:var(--line-2)}
+.cadeia b{display:block;font-size:clamp(30px,4.4vw,46px);font-weight:900;letter-spacing:-.04em;line-height:1}
+.cadeia span{display:block;margin-top:12px;font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-2)}
+.cadeia .fim{background:var(--acc);border-color:var(--acc);color:#fff;box-shadow:0 18px 40px rgba(254,6,59,.3)}
+.cadeia .fim span{color:#fff}
+.obs{margin:18px auto 0;font-size:13.5px;color:var(--ink-3);max-width:640px}
+
+/* RESULTADOS */
+.res{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:48px;text-align:left}
+.rc{background:#fff;border:1px solid var(--line-2);border-radius:22px;padding:26px 26px 28px;box-shadow:0 14px 36px rgba(13,14,18,.05);display:flex;flex-direction:column}
+.rc.full{grid-column:1/-1}
+.rc-top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.tg{display:inline-block;background:var(--acc-soft);color:var(--acc-2);font-size:11.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;padding:7px 12px;border-radius:999px}
+.tg.forte{background:var(--acc);color:#fff}
+.rc .n{margin:14px 0 0;font-size:clamp(44px,7.4vw,74px);font-weight:900;letter-spacing:-.045em;line-height:1;color:var(--acc)}
+.rc.meia .n{font-size:clamp(40px,6vw,62px)}
+.rc .d{margin:12px 0 0;font-size:clamp(16px,2vw,21px);font-weight:600;text-transform:uppercase;line-height:1.25;letter-spacing:-.005em}
+.rc .q{margin:14px 0 0;font-size:15px;line-height:1.55;color:var(--ink-2)}
+.rc .quem{margin:auto 0 0;padding-top:16px;font-size:13px;font-weight:700;color:var(--ink-3)}
+.rc img{margin-top:20px;border-radius:14px;border:1px solid var(--line-2);width:100%}
+.rc-2{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:center}
+/* Print estilo conversa (mesmo bloco da /vsl/; o print real substitui) */
+.chat{background:#0f1a24;border-radius:14px;padding:20px 18px;display:flex;flex-direction:column;gap:8px}
+.chat .who{display:flex;align-items:center;gap:8px;color:#9fb3c8;font-size:12px}
+.chat .who i{font-style:normal;width:24px;height:24px;border-radius:50%;background:#2f80ed;color:#fff;font-size:10px;font-weight:700;display:flex;align-items:center;justify-content:center}
+.chat .bub{background:#1f2c3a;color:#e8eef5;border-radius:10px 10px 10px 2px;padding:10px 12px;font-size:13.5px;line-height:1.45;max-width:94%;font-weight:500}
+.chat .bub b{background:rgba(255,233,154,.95);color:#16171a;padding:0 4px;border-radius:2px}
+.chat .t{font-size:10px;color:#7f93a8;text-align:right}
+.emais{margin:44px 0 0;font-size:22px;font-weight:500;text-transform:uppercase;letter-spacing:.01em}
+.bloco .cta{margin-top:28px}
+
+/* FIT */
+.fit{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:48px;text-align:left}
+.fit > div{background:#fff;border:1px solid var(--line-2);border-radius:22px;padding:34px 32px}
+.fit .sim{border:2px solid var(--acc);box-shadow:0 24px 50px rgba(254,6,59,.12)}
+.fit h3{margin:0 0 20px;font-size:25px;font-weight:500;text-transform:uppercase;letter-spacing:.01em}
+.fit ul{margin:0;padding:0;list-style:none}
+.fit li{position:relative;padding:9px 0 9px 40px;font-size:17px;line-height:1.45;color:var(--ink-2)}
+.fit li::before{position:absolute;left:0;top:9px;width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:900}
+.fit .sim li::before{content:"✓";background:#e6f6ec;color:var(--ok)}
+.fit .nao li::before{content:"✕";background:var(--acc-soft);color:var(--acc-2)}
+
+/* APLICAÇÃO */
+.aplica{background:radial-gradient(60% 40% at 50% 0%,rgba(254,6,59,.1),transparent 70%),var(--tint)}
+.vant{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 26px;margin:24px 0 30px;padding:0;list-style:none}
+.vant li{font-size:15px;font-weight:700;color:var(--ink-2)}
+.vant li::before{content:"✓";color:var(--acc);font-weight:900;margin-right:8px}
+.aplica .form-shell{max-width:720px}
+.lock{margin:16px 0 0;font-size:13.5px;color:var(--ink-3)}
+
+/* PASSOS */
+.passos{display:grid;grid-template-columns:repeat(3,1fr);gap:26px 16px;margin-top:54px;text-align:left}
+.passos div{position:relative;background:#fff;border:1px solid var(--line-2);border-radius:18px;padding:32px 22px 24px;box-shadow:0 10px 30px rgba(13,14,18,.04)}
+.passos i{position:absolute;left:20px;top:-15px;width:30px;height:30px;border-radius:50%;background:var(--acc);color:#fff;font-style:normal;font-size:14px;font-weight:800;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 14px rgba(254,6,59,.3)}
+.passos b{display:block;font-size:20px;font-weight:800;text-transform:uppercase;letter-spacing:-.01em;line-height:1.15}
+.passos span{display:block;margin-top:8px;font-size:15.5px;line-height:1.5;color:var(--ink-2)}
+.passos .fim{background:var(--acc);border-color:var(--acc);color:#fff;box-shadow:0 18px 40px rgba(254,6,59,.28)}
+.passos .fim span{color:#fff}
+.passos .fim i{background:#fff;color:var(--acc)}
+
+.legal{padding:44px 0 40px;border-top:1px solid var(--line-2);text-align:center;font-size:12.5px;line-height:1.65;color:var(--ink-3)}
+.legal p{margin:0 auto 12px;max-width:800px}
+.foot{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 20px;margin-top:16px}
+
+/* ---------- Aplicação (mesmas classes e mesmo JS da /vsl/; só o tema muda) ---------- */
+.form-shell{width:100%;max-width:640px;margin:0 auto;border:1px solid var(--f-line);border-radius:var(--f-radius,14px);padding:8px;background:var(--f-card);scroll-margin-top:84px;box-shadow:var(--f-shadow,none)}
+.app{position:relative;padding:14px 32px 32px;min-height:420px}
+.prog{height:4px;background:var(--f-track);border-radius:999px;overflow:hidden;margin:0 0 26px}
+.prog > span{display:block;height:100%;width:0;background:var(--f-acc);transition:width .3s ease}
+.q-tit{margin:0 0 6px;font-size:22px;line-height:1.3;font-weight:700;color:var(--f-ink);text-wrap:pretty;text-align:left}
+.q-tit .req{color:var(--f-acc);margin-left:2px}
+.q-sub{margin:0 0 20px;font-size:15px;line-height:1.5;color:var(--f-ink3);text-align:left}
+.ops{display:flex;flex-direction:column;gap:10px}
+.op{display:flex;align-items:center;gap:14px;width:100%;text-align:left;background:var(--f-op);border:1px solid var(--f-op-line);border-radius:10px;padding:13px 14px;font:inherit;font-size:16.5px;color:var(--f-ink);cursor:pointer;transition:background .12s,border-color .12s}
+.op:hover,.op:focus-visible{background:var(--f-op-on);border-color:var(--f-acc);outline:none}
+.op.sel{background:var(--f-op-on);border-color:var(--f-acc);box-shadow:0 0 0 2px var(--f-ring)}
+.op .k{flex:none;width:26px;height:26px;border:1px solid var(--f-acc);border-radius:6px;background:transparent;color:var(--f-acc);font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center}
+.op.sel .k{background:var(--f-acc);color:var(--f-on-acc)}
+.campo{margin:0 0 14px;text-align:left}
+.campo label{display:block;font-size:14px;font-weight:600;color:var(--f-ink2);margin:0 0 6px}
+.campo input,.campo textarea{width:100%;font:inherit;font-size:17px;color:var(--f-ink);background:var(--f-field);border:1px solid var(--f-field-line);border-radius:10px;padding:13px 14px;outline:none;transition:border-color .12s,box-shadow .12s}
+.campo input::placeholder,.campo textarea::placeholder{color:var(--f-ink3);opacity:.7}
+.campo input:focus,.campo textarea:focus{border-color:var(--f-acc);box-shadow:0 0 0 3px var(--f-ring)}
+.campo textarea{min-height:120px;resize:vertical}
+.campo input.invalido{border-color:#ff4d6d;box-shadow:0 0 0 3px rgba(255,77,109,.18)}
+.hint{margin:8px 0 0;font-size:13px;color:var(--f-ink3)}
+.erro{display:none;margin:10px 0 0;font-size:14px;color:var(--f-err);font-weight:600;text-align:left}
+.erro.on{display:block}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:22px}
+.bt{display:inline-flex;align-items:center;justify-content:center;font:inherit;font-size:16px;font-weight:800;letter-spacing:-.01em;padding:14px 26px;border-radius:10px;border:0;cursor:pointer;background:var(--f-acc);color:var(--f-on-acc);transition:transform .12s,filter .12s}
+.bt:hover{transform:translateY(-1px);filter:brightness(1.06)}
+.bt:active{transform:translateY(1px)}
+.bt:disabled{opacity:.7;cursor:wait;transform:none}
+.bt.sec{background:transparent;color:var(--f-ink2);border:1px solid var(--f-line);font-weight:600}
+.keyhint{font-size:12px;color:var(--f-ink3)}
+.agenda{display:none;padding:12px 8px 8px}
+.agenda.on{display:block}
+.agenda .ok{display:flex;align-items:flex-start;gap:12px;background:var(--f-ok-bg);border:1px solid var(--f-ok-line);border-radius:10px;padding:14px 16px;margin:0 0 14px;text-align:left}
+.agenda .ok b{color:var(--f-ok);display:block;font-size:17px}
+.agenda .ok p{margin:4px 0 0;font-size:15px;color:var(--f-ink2)}
+.ag{padding:4px 0 8px;text-align:left}
+.ag h3{margin:0 0 4px;font-size:22px;font-weight:800;letter-spacing:-.01em;color:var(--f-ink)}
+.ag .sub{margin:0 0 18px;font-size:14px;color:var(--f-ink3)}
+.dia{margin:0 0 10px}
+.dia-h{width:100%;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:14px 16px;border-radius:10px;border:1px solid var(--f-line);background:var(--f-field);font:inherit;font-size:16px;font-weight:600;color:var(--f-ink);cursor:pointer;text-align:left}
+.dia.aberto .dia-h{background:var(--f-op)}
+.dia-h small{font-size:13px;color:var(--f-ink3);font-weight:400}
+.slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px;padding:12px 2px 4px}
+.slot{font:inherit;font-size:15px;font-weight:500;color:var(--f-ink);background:var(--f-field);border:2px solid var(--f-line);border-radius:10px;padding:12px 8px;cursor:pointer;transition:transform .35s,opacity .35s,border-color .12s,background .12s}
+.slot:hover{border-color:var(--f-acc)}
+.slot.sel{border-color:var(--f-acc);background:var(--f-op-on);font-weight:700}
+.slot.some{opacity:0;transform:scale(.85)}
+.confirmar{position:sticky;bottom:0;padding:14px 0 4px;background:linear-gradient(to top,var(--f-card) 70%,transparent)}
+.confirmar .bt{width:100%;padding:15px 20px}
+.ag-ok{text-align:center;padding:48px 16px;color:var(--f-ink)}
+.ag-ok .ic{font-size:44px;line-height:1}
+.ag-ok b{display:block;font-size:22px;margin:14px 0 6px}
+.ag-ok p{margin:0;color:var(--f-ink2)}
+.toast{position:fixed;left:50%;bottom:22px;z-index:70;transform:translate(-50%,16px);opacity:0;max-width:92vw;background:rgba(22,23,26,.95);color:#fff;font-size:13px;line-height:1.4;padding:10px 14px;border-radius:10px;border:1px solid rgba(255,255,255,.12);box-shadow:0 8px 24px rgba(0,0,0,.3);pointer-events:none;transition:opacity .3s,transform .3s}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.toast b{color:#FFE99A;font-weight:700}
+.vagas{display:flex;justify-content:center;margin:0 0 12px}
+.vagas span{display:inline-flex;align-items:center;gap:8px;background:var(--f-warn-bg);border:1px solid var(--f-warn-line);color:var(--f-warn);font-size:13px;font-weight:700;letter-spacing:.02em;padding:8px 14px;border-radius:999px;transition:opacity .25s}
+.vagas span.troca{opacity:0}
+.vagas i{font-style:normal;width:8px;height:8px;border-radius:50%;background:#fe063b;box-shadow:0 0 0 0 rgba(254,6,59,.5);animation:pulsa 1.6s ease-out infinite}
+@keyframes pulsa{to{box-shadow:0 0 0 8px rgba(254,6,59,0)}}
+.agenda .pos{margin:12px 0 0;text-align:center;font-size:13px;color:var(--f-ink3)}
+.agenda .fora{display:none;padding:28px 20px;text-align:center;font-size:16px;color:var(--f-ink2)}
+.agenda.sem-token .ag,.agenda.sem-token .vagas,.agenda.sem-token .pos{display:none}
+.agenda.sem-token .fora{display:block}
+.loading{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;min-height:360px;color:var(--f-ink3);font-size:15px;text-align:center}
+.loading b{color:var(--f-ink) !important}
+.spin{width:28px;height:28px;border:3px solid var(--f-track);border-top-color:var(--f-acc);border-radius:50%;animation:g 1s linear infinite}
+@keyframes g{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.slot,.toast,.vagas span{transition:none}.vagas i{animation:none}}
+@media (max-width:640px){
+  .form-shell{padding:6px}
+  .app{padding:10px 16px 24px}
+  .q-tit{font-size:20px}
+  .op{font-size:16px}
+  .keyhint{display:none}
+  .bt{padding:14px 18px;white-space:nowrap;flex:none}
+}
+
+.bt{border-radius:12px;box-shadow:0 3px 0 var(--acc-3)}
+.bt.sec{box-shadow:none}
+
+@media (max-width:900px){
+  .ganha,.passos{grid-template-columns:1fr}
+  .cadeia{grid-template-columns:repeat(2,1fr)}
+  .cadeia div + div::before{display:none}
+  .cadeia .fim{grid-column:1/-1}
+  .res,.fit,.rc-2{grid-template-columns:1fr}
+}
+@media (max-width:640px){
+  .wrap{padding:0 16px}
+  .bloco{padding:56px 0}
+  .hero{padding:16px 0 44px}
+  .selo{font-size:12px;padding:7px 14px 7px 10px}
+  h1{margin-top:14px;font-size:clamp(25px,7.3vw,32px);letter-spacing:-.035em}
+  h1 .risco{white-space:normal}
+  /* celular: selo → headline → VÍDEO → sub → CTA → números */
+  .hero .wrap > .selo{order:0}
+  .hero .wrap > h1{order:1}
+  .hero .wrap > .vsl{order:2;margin-top:18px;border-width:4px;border-radius:14px;box-shadow:0 0 0 6px rgba(254,6,59,.08),0 20px 44px rgba(254,6,59,.2)}
+  .hero .wrap > .vsl-note{order:3;font-size:12.5px;margin-top:10px}
+  .hero .wrap > .hero-sub{order:4;margin-top:14px;font-size:15.5px}
+  .hero .wrap > .cta{order:5;margin-top:20px}
+  .hero .wrap > .cta-nota{order:6}
+  .hero .wrap > .tres{order:7;margin-top:36px}
+  .cta{width:100%;font-size:18px;padding:19px 20px}
+  .cta-nota{font-size:13px}
+  .tres{gap:8px}
+  .tres div{padding:16px 6px;border-radius:14px}
+  .tres span{font-size:11.5px}
+  .bloco .sub{font-size:16px}
+  .rc{padding:20px}
+  .fit > div{padding:24px 20px}
+  .fit h3{font-size:21px}
+  .fit li{font-size:16px}
+  .emais{font-size:18px}
+}
+</style>
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-WBZLWJ8X" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+
+<main>
+
+  <!-- ==================== 1. HERO + VSL ==================== -->
+  <section class="hero">
+    <div class="wrap">
+      <p class="selo"><i aria-hidden="true"></i>Para empresários e sócios que faturam R$20.000+ por mês</p>
+      <h1>A Gente Monta a Sua <em>Máquina de Reuniões</em> em 7 a 14 Dias e Você Só Precisa <em class="risco">Fechar as Vendas</em></h1>
+      <p class="hero-sub">Para você encher a agenda com <b>leads prontos para comprar</b>, <b>sem postar todo dia</b> e <b>sem prospecção manual</b>.</p>
+
+      <div class="vsl" id="assista">
+        <vturb-smartplayer id="vid-6a03bcb82b686c56bf033ea1" style="display:block;margin:0 auto;width:100%;"></vturb-smartplayer>
+        <script type="text/javascript">
+          var s=document.createElement("script");
+          s.src="https://scripts.converteai.net/b538529b-a043-41f8-96cc-3886a55667c2/players/6a03bcb82b686c56bf033ea1/v4/player.js";
+          s.async=!0;
+          document.head.appendChild(s);
+        </script>
+      </div>
+      <p class="vsl-note">Ligue o som. Assista até o final antes de aplicar.</p>
+
+      <a class="cta" href="#aplicar" data-cta="hero">Aplicar para a consultoria <span aria-hidden="true">→</span></a>
+      <p class="cta-nota">Consultoria gratuita com um especialista. Sem compromisso de compra.</p>
+
+      <div class="tres">
+        <div><b>104<em>+</em></b><span>Webinars rodados no ano</span></div>
+        <div><b>180<em>+</em></b><span>Empresários acelerados</span></div>
+        <div><b>2.500<em>+</em></b><span>Agendamentos gerados em 2025</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 2. O QUE VOCÊ GANHA ==================== -->
+  <section class="bloco tint">
+    <div class="wrap">
+      <p class="kicker">O que você ganha</p>
+      <h2>Mais reuniões. <em>Menos esforço.</em></h2>
+      <div class="ganha">
+        <article>
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg></div>
+          <h3>Sem prospecção manual</h3>
+          <p>Uma apresentação de 1h30 fala com a sala inteira. Você para de fazer o trabalho de SDR no direct.</p>
+        </article>
+        <article>
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg></div>
+          <h3>Leads educados</h3>
+          <p>Quem passa pelo webinar chega na reunião sabendo o que você faz. O comercial fecha com mais facilidade.</p>
+        </article>
+        <article>
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
+          <h3>Agenda previsível</h3>
+          <p>O mesmo roteiro, toda semana. Você sabe quantas reuniões entram e decide a escala com dado.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 3. UM FUNIL, UM WEBINAR ==================== -->
+  <section class="bloco">
+    <div class="wrap">
+      <p class="kicker">Um cliente, um webinar, R$750 investidos</p>
+      <h2>Do anúncio à <em>venda</em></h2>
+      <div class="cadeia">
+        <div><b>50</b><span>No grupo</span></div>
+        <div><b>20</b><span>No webinar</span></div>
+        <div><b>10</b><span>Aplicações</span></div>
+        <div><b>8</b><span>Calls</span></div>
+        <div class="fim"><b>R$20.000</b><span>Em vendas</span></div>
+      </div>
+      <p class="obs">Resultado individual do Cauê Novais no primeiro webinar do ano: 4 vendas. Resultados variam e não são garantidos.</p>
+    </div>
+  </section>
+
+  <!-- ==================== 4. RESULTADOS DE CLIENTES ==================== -->
+  <section class="bloco tint">
+    <div class="wrap">
+      <p class="kicker">Resultados de clientes</p>
+      <h2>Números reais. <em>Operações reais.</em></h2>
+      <p class="sub">Documentados em prints, dashboards e depoimentos em vídeo.</p>
+
+      <div class="res">
+        <!-- Marcelo -->
+        <article class="rc full">
+          <div class="rc-top"><span class="tg">Só 1 webinar</span><span class="tg forte">ROAS 72x</span></div>
+          <div class="rc-2">
+            <div>
+              <p class="n">R$112 mil</p>
+              <p class="d">Com R$1.540 investidos em um webinar</p>
+              <p class="quem">Marcelo Rodrigues</p>
+            </div>
+            <!-- PRINT: trocar pelo print real do WhatsApp do Marcelo -->
+            <div class="chat" aria-label="Mensagem do Marcelo Rodrigues no grupo de alunos">
+              <div class="who"><i>MR</i>~ Marcelo Rodrigues</div>
+              <div class="bub"><b>+70 mil reais hoje!!</b> @Davi @Joao Araujo !!<br>Boraaaa. 21:44 e fazendo as calls!! Bora que ainda dá para sair mais uma!</div>
+              <div class="t">21:44 · Editada</div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Operação própria -->
+        <article class="rc full">
+          <div class="rc-top"><span class="tg">Na nossa própria operação</span><span class="tg forte">Do zero, em 6 meses</span></div>
+          <p class="n">R$482 mil</p>
+          <p class="d">Por mês em junho. Mesmo webinar gravado, repetido toda semana</p>
+          <img src="../images/resultados-mensais.png" alt="Resultado mensal da empresa de IA da XPN: de R$164.910 em janeiro a R$482.324 em junho" loading="lazy">
+          <p class="quem">Empresa de IA da XPN · Instagram com 2 publicações e 100 seguidores no dia 1</p>
+        </article>
+
+        <!-- Kelvin -->
+        <article class="rc meia">
+          <div class="rc-top"><span class="tg">Mudando só a oferta</span><span class="tg forte">ROAS 15x</span></div>
+          <p class="n">R$30 mil</p>
+          <p class="d">Com R$2 mil investidos</p>
+          <p class="q">Antes: R$10 mil investidos, R$7 mil de volta. Mesmo anúncio, mesma página. Só a oferta mudou.</p>
+          <p class="quem">Kelvin</p>
+        </article>
+
+        <!-- Rafa -->
+        <article class="rc meia">
+          <div class="rc-top"><span class="tg">Gestão para barbearias</span><span class="tg forte">ROAS 21x</span></div>
+          <p class="n">R$525 mil</p>
+          <p class="d">Com R$25 mil investidos</p>
+          <p class="quem">Rafa · Barbearia do Rafa</p>
+        </article>
+
+        <!-- Murilo -->
+        <article class="rc meia">
+          <div class="rc-top"><span class="tg">Por mês</span></div>
+          <p class="n">R$500–600 mil</p>
+          <p class="d">Por mês. Antes, R$70 a 90 mil</p>
+          <p class="q">"Hoje a nossa empresa gira só em torno da mentoria high ticket."</p>
+          <p class="quem">Murilo Vila Verde · Relacionamento para homens</p>
+        </article>
+
+        <!-- Gui -->
+        <article class="rc meia">
+          <div class="rc-top"><span class="tg">Por mês</span></div>
+          <p class="n">R$430 mil</p>
+          <p class="d">Por mês no segundo ano</p>
+          <p class="q">Faturava R$20 a 30 mil por mês. No primeiro ano, R$150 mil por mês.</p>
+          <p class="quem">Gui · Consultoria e mentoria</p>
+        </article>
+
+        <!-- Moises & Breno -->
+        <article class="rc meia">
+          <div class="rc-top"><span class="tg">Por mês</span></div>
+          <p class="n">+R$300 mil</p>
+          <p class="d">Por mês, fechando em uma reunião</p>
+          <p class="q">Chegaram faturando R$70 a 80 mil por mês, com mentoria de R$30 a 40 mil.</p>
+          <p class="quem">Moises &amp; Breno Perrucho</p>
+        </article>
+
+        <!-- Celton -->
+        <article class="rc meia">
+          <div class="rc-top"><span class="tg">Por mês</span></div>
+          <p class="n">R$200–230 mil</p>
+          <p class="d">Por mês. Chegou com R$30 mil</p>
+          <p class="quem">Celton Gomes · Serviços</p>
+        </article>
+
+        <!-- Eduardo -->
+        <article class="rc meia">
+          <div class="rc-top"><span class="tg">Empresa criada do zero</span></div>
+          <p class="n">+R$100 mil</p>
+          <p class="d">No primeiro mês</p>
+          <p class="q">"Pegaram na mão e tiraram literalmente uma empresa do zero."</p>
+          <p class="quem">Eduardo Lustosa · Implementação</p>
+        </article>
+
+        <!-- Cauê -->
+        <article class="rc meia">
+          <div class="rc-top"><span class="tg">Uma semana</span></div>
+          <p class="n">R$54 mil</p>
+          <p class="d">Em 7 dias</p>
+          <p class="q">Em outro webinar, 20 agendamentos em 1h30. Antes, levava 2 semanas.</p>
+          <p class="quem">Cauê Novais</p>
+        </article>
+      </div>
+
+      <p class="emais">E muitos outros.</p>
+      <a class="cta" href="#aplicar" data-cta="resultados">Quero aplicar agora <span aria-hidden="true">→</span></a>
+    </div>
+  </section>
+
+  <!-- ==================== 5. FIT ==================== -->
+  <section class="bloco">
+    <div class="wrap">
+      <p class="kicker">Antes de aplicar</p>
+      <h2>Faz sentido para você?</h2>
+      <div class="fit">
+        <div class="sim">
+          <h3>É para você se</h3>
+          <ul>
+            <li>Você é dono ou sócio do negócio</li>
+            <li>Já tem um produto ou serviço que vende</li>
+            <li>Fatura R$20.000 ou mais por mês</li>
+            <li>Pode investir em anúncios</li>
+            <li>Não quer ser escravo de produção de conteúdo</li>
+          </ul>
+        </div>
+        <div class="nao">
+          <h3>Não é para você se</h3>
+          <ul>
+            <li>Você ainda não tem uma oferta que vende</li>
+            <li>Você não é o decisor da empresa</li>
+            <li>Você procura um curso ou um "pacote de tráfego"</li>
+            <li>Você quer fórmula mágica ou resultado sem investir</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 6. APLICAÇÃO ==================== -->
+  <section class="bloco tint aplica">
+    <div class="wrap">
+      <p class="kicker">Aplicação</p>
+      <h2>Aplique para a sua consultoria</h2>
+      <p class="sub">Conte sobre o seu negócio. Se o seu momento se encaixar, você escolhe o horário com um especialista da Máquina de Reuniões logo em seguida.</p>
+      <ul class="vant">
+        <li>Gerando leads em 7 a 14 dias</li>
+        <li>Do anúncio ao fechamento</li>
+        <li>Decisão por dado</li>
+      </ul>
+      <div class="form-shell" id="aplicar">
+      <div class="app" id="app">
+        <div class="prog" aria-hidden="true"><span id="progBar"></span></div>
+        <div id="quiz" aria-live="polite"></div>
+      </div>
+
+      <div class="agenda" id="agenda">
+        <div class="ok">
+          <span aria-hidden="true">✅</span>
+          <div>
+            <b>Aplicação recebida!</b>
+            <p id="agendaMsg">Pelo seu perfil, você se qualificou. Escolha abaixo o melhor horário para a sua consultoria.</p>
+          </div>
+        </div>
+        <div class="vagas" id="vagas" aria-live="polite"><span id="vagasTxt"><i aria-hidden="true"></i>Poucas vagas disponíveis nos próximos 2 dias</span></div>
+        <div class="ag" id="agendaNativa" aria-live="polite"></div>
+        <div class="fora" id="agendaFora"></div>
+        <p class="pos">Depois de confirmar o horário você será direcionado para a próxima etapa.</p>
+      </div>
+    </div>
+      <p class="lock">🔒 Seus dados estão seguros. Não enviamos spam.</p>
+    </div>
+  </section>
+
+  <!-- ==================== 7. DEPOIS DE APLICAR ==================== -->
+  <section class="bloco">
+    <div class="wrap">
+      <p class="kicker">Depois de aplicar</p>
+      <h2>Do diagnóstico à <em>agenda cheia</em></h2>
+      <div class="passos">
+        <div><i>1</i><b>Diagnóstico</b><span>Mapeamos quem realmente compra de você, a sua oferta e o gargalo da sua agenda.</span></div>
+        <div><i>2</i><b>Arsenal de anúncios</b><span>Criativos que educam, qualificam e constroem autoridade ao mesmo tempo.</span></div>
+        <div><i>3</i><b>Funil de webinar</b><span>Página de captura, grupo de WhatsApp, webinar e página de aplicação.</span></div>
+        <div><i>4</i><b>WhatsApp + CRM</b><span>Fluxo automatizado, lead scoring de A a E e follow-up configurados.</span></div>
+        <div><i>5</i><b>Processo comercial</b><span>Scripts de fechamento, apresentação comercial e rotina do time.</span></div>
+        <div class="fim"><i>6</i><b>Escala com dado</b><span>O que provou que funciona recebe mais verba.</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== AVISOS + RODAPÉ ==================== -->
+  <section class="legal">
+    <div class="wrap">
+      <p><b>Aviso sobre resultados:</b> os cases, depoimentos, prints e números exibidos nesta página são de operações reais de clientes e da própria XPN e servem apenas como ilustração. Não constituem promessa nem garantia de resultado. O desempenho de cada empresa depende de oferta, mercado, investimento, equipe e execução — e muitos dos fatores estão fora do nosso controle.</p>
+      <p><b>Aviso geral:</b> o conteúdo desta página tem caráter educacional e não substitui aconselhamento jurídico, contábil ou financeiro. Ao usar este site você concorda em tomar suas próprias decisões de negócio por conta própria. Este site não é afiliado, endossado ou patrocinado pelo Facebook, Instagram, Google ou qualquer plataforma de mídia social.</p>
+      <footer class="foot">
+        <span>XPN Digital · Belo Horizonte, MG · © 2026 — Todos os direitos reservados.</span>
+        <a href="/privacidade/">Política de Privacidade</a>
+        <a href="/exclusao-de-dados/">Exclusão de dados</a>
+      </footer>
+    </div>
+  </section>
+</main>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+// ============================================================================
+// APLICAÇÃO (1 pergunta por tela) + AGENDA CONDICIONAL
+// Cópia fiel do script da /vsl/ (mesmo form no CRM, mesma agenda, mesma
+// página de obrigado). Só mudam OBRIGADO_URL e o campo `variante` no dataLayer.
+// ============================================================================
+(function () {
+  var CONFIG = {
+    // Contrato do receive-lead do CRM XPN — form "[VSL] Agendamento".
+    // key = distribution_key do form (api_key "Formulários do Site"); o form
+    // sobrescreve a distribuição para "VSL → Kauan" via distribution_config_id.
+    CRM_ENDPOINT: 'https://gaeimhrftedqdkjkpyyr.supabase.co/functions/v1/receive-lead' +
+      '?key=4de60fab-707c-45ab-ac3d-7635f1fbcc9f&forceFunctionRegion=us-east-1',
+    FORM_ID: 'a3f1c2d4-7e5b-4c9a-9d21-5b8e0f6a7c13',
+    FORM_NAME: '[VSL] Agendamento',
+    // RPCs públicas (anon) da agenda — as mesmas que a /agendar/ do CRM usa,
+    // com a mesma chave anon daquela página.
+    RPC_BASE: 'https://gaeimhrftedqdkjkpyyr.supabase.co/rest/v1/rpc/',
+    ANON_KEY: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImdhZWltaHJmdGVkcWRramtweXlyIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzQ0MDI2NDcsImV4cCI6MjA4OTk3ODY0N30.ISF6Z-zuc55C8vdLXmMmK5UOnYCjmT2o_zNRh-0CkkM',
+    VISIVEIS_POR_DIA: 5,      // o CRM manda até 6 por dia; a página mostra no máximo 5
+    MIN_POR_DIA: 4,           // nunca "some" abaixo disto
+    SOME_ENTRE_MS: [12000, 25000],   // quando o 1º horário some (aleatório na faixa)
+    OBRIGADO_URL: '../vsl/obrigado/',
+    FUNIL: 'vsl_aplicacao',
+    CHAVE: 'xpn_vsl_aplicacao'
+  };
+
+  // Investimento mensal disponível (pergunta 7). Valores com número completo
+  // (não "5 mil") para o CRM conseguir ler a faixa; o primeiro número é o piso.
+  var INVESTIMENTO = ['R$0 a R$5.000 por mês','R$5.000 a R$10.000 por mês','R$10.000 a R$20.000 por mês','Mais de R$20.000 por mês'];
+  var SO_PESQUISANDO = 'Estou só pesquisando por enquanto';
+
+  var PERGUNTAS = [
+    { k: 'ocupacao', t: 'Qual é o seu negócio hoje?',
+      o: ['Mentoria ou consultoria','Agência','Infoproduto ou curso','Serviço B2B','Outro'] },
+    // Faturamento = a régua do CRM (tag MQL, cadência de abertura do SDR de IA e
+    // notificação). As opções são EXATAMENTE as do [VSL] Cadastro — o CRM lê o
+    // texto cru (map_to capital_disponivel). Mudar o texto aqui = mudar lá.
+    { k: 'capital_disponivel', t: 'Qual é o faturamento mensal do seu negócio hoje?',
+      o: ['Entre R$0 a R$5.000','Entre R$5.000 a R$10.000','Entre R$10.000 a R$20.000','Entre R$20.000 a R$40.000','Entre R$50.000 a R$100.000','Mais de R$100.000'] },
+    { k: 'reunioes_mes', t: 'Quantas reuniões comerciais você agenda por mês hoje?',
+      o: ['Menos de 10','De 10 a 30','De 30 a 60','Mais de 60'] },
+    { k: 'canais_aquisicao', t: 'Como você gera essas reuniões hoje?', s: 'Pode marcar mais de uma.', multi: true,
+      o: ['Tráfego pago','Indicação','Direct ou Instagram','Prospecção ativa','Conteúdo orgânico','Hoje não gero de forma consistente'] },
+    { k: 'problema_principal', t: 'O que mais te frustra no processo atual?',
+      o: ['Imprevisibilidade: um mês bom, outro ruim','Leads fracos que não fecham','Volume baixo de reuniões','Horas demais gastas prospectando','Dependo só de mim para vender'] },
+    { k: 'investimento_ads', t: 'Você investe em tráfego pago hoje?',
+      o: ['Não invisto','Até R$5.000 por mês','De R$5.000 a R$15.000 por mês','De R$15.000 a R$30.000 por mês','De R$30.000 a R$60.000 por mês','Mais de R$60.000 por mês'] },
+    { k: 'momento', t: 'Qual frase descreve melhor você agora?', s: 'Aceitamos só 3 mentores por mês.',
+      o: ['Já faço reuniões e quero escalar com previsibilidade','Meu canal atual parou de dar resultado e preciso trocar','Estou estruturando o comercial e quero começar certo', SO_PESQUISANDO] },
+    { k: 'investimento_mensal', t: 'Quanto você tem disponível para investir por mês em algo com ROI comprovado e garantia?',
+      o: INVESTIMENTO },
+    { k: 'porque_agora', t: 'Por que agora?',
+      o: ['Quero escalar o que já funciona','Quero reduzir a dependência de indicação','Preciso de previsibilidade de caixa','Surgiu uma meta ou prazo que exige mais vendas'] }
+  ];
+
+  // Critério da agenda (ver cabeçalho do arquivo): só "só pesquisando" fica de fora.
+  function qualifica() {
+    return resp.momento !== SO_PESQUISANDO;
+  }
+
+  var par = new URLSearchParams(window.location.search);
+  var quiz = document.getElementById('quiz');
+  var bar = document.getElementById('progBar');
+  var appBox = document.getElementById('app');
+  var agenda = document.getElementById('agenda');
+  var agendaBox = document.getElementById('agendaNativa');
+  var RAPIDO = /[?&]xpn_rapido=1/.test(window.location.search);   // só para teste: sumiço em ~1s
+  var total = PERGUNTAS.length + 1;   // + tela de contato
+  var resp = {}, cad = {}, passo = 0, enviada = false;
+
+  function esc(v) { var d = document.createElement('div'); d.textContent = v == null ? '' : v; return d.innerHTML; }
+  function soDigitos(t) { return String(t || '').replace(/\D/g, '').replace(/^55(?=\d{10,11}$)/, ''); }
+  function letra(i) { return String.fromCharCode(65 + i); }
+  function progresso() { bar.style.width = Math.round(Math.min(passo, total) / total * 100) + '%'; }
+  function push(ev) { try { window.dataLayer = window.dataLayer || []; ev.funil = CONFIG.FUNIL; ev.variante = 'vsl-c'; window.dataLayer.push(ev); } catch (e) {} }
+  function rolarParaForm() {
+    var r = appBox.getBoundingClientRect();
+    if (r.top < 0 || r.top > window.innerHeight * 0.5) document.getElementById('aplicar').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  function render() {
+    progresso();
+    var voltar = passo > 0 ? '<button type="button" class="bt sec" id="qVoltar">← Voltar</button>' : '<span></span>';
+    var q = PERGUNTAS[passo];
+
+    if (passo < PERGUNTAS.length && q.multi) {
+      var marcadas = Array.isArray(resp[q.k]) ? resp[q.k].slice() : [];
+      quiz.innerHTML = '<p class="q-tit">' + esc(q.t) + '<span class="req" aria-hidden="true">*</span></p>' +
+        (q.s ? '<p class="q-sub">' + esc(q.s) + '</p>' : '<div style="height:14px"></div>') +
+        '<div class="ops" role="group" aria-label="' + esc(q.t) + '">' +
+        q.o.map(function (op, i) {
+          var on = marcadas.indexOf(op) > -1;
+          return '<button type="button" class="op' + (on ? ' sel' : '') + '" data-i="' + i + '" role="checkbox" aria-checked="' + on + '">' +
+            '<span class="k">' + letra(i) + '</span><span>' + esc(op) + '</span></button>';
+        }).join('') + '</div>' +
+        '<p class="erro" id="qErro">Marque pelo menos uma opção.</p>' +
+        '<div class="nav">' + voltar + '<button type="button" class="bt" id="qSeguir">Continuar →</button></div>';
+      quiz.querySelectorAll('.op').forEach(function (b) {
+        b.onclick = function () {
+          var op = q.o[+b.getAttribute('data-i')];
+          var ix = marcadas.indexOf(op);
+          if (ix > -1) marcadas.splice(ix, 1); else marcadas.push(op);
+          b.classList.toggle('sel', ix === -1);
+          b.setAttribute('aria-checked', ix === -1);
+          document.getElementById('qErro').classList.remove('on');
+        };
+      });
+      document.getElementById('qSeguir').onclick = function () {
+        if (!marcadas.length) { document.getElementById('qErro').classList.add('on'); return; }
+        resp[q.k] = q.o.filter(function (op) { return marcadas.indexOf(op) > -1; });   // ordem das opções
+        passo++; render(); rolarParaForm();
+      };
+
+    } else if (passo < PERGUNTAS.length && !q.texto) {
+      quiz.innerHTML = '<p class="q-tit">' + esc(q.t) + '<span class="req" aria-hidden="true">*</span></p>' +
+        (q.s ? '<p class="q-sub">' + esc(q.s) + '</p>' : '<div style="height:14px"></div>') +
+        '<div class="ops" role="radiogroup" aria-label="' + esc(q.t) + '">' +
+        q.o.map(function (op, i) {
+          return '<button type="button" class="op' + (resp[q.k] === op ? ' sel' : '') + '" data-i="' + i + '" role="radio" aria-checked="' + (resp[q.k] === op) + '">' +
+            '<span class="k">' + letra(i) + '</span><span>' + esc(op) + '</span></button>';
+        }).join('') + '</div>' +
+        '<div class="nav">' + voltar + '<span class="keyhint">Digite a letra ou clique na opção</span></div>';
+      quiz.querySelectorAll('.op').forEach(function (b) {
+        b.onclick = function () {
+          var i = +b.getAttribute('data-i');
+          resp[q.k] = q.o[i];
+          b.classList.add('sel');
+          setTimeout(function () { passo++; render(); rolarParaForm(); }, 160);
+        };
+      });
+
+    } else if (passo < PERGUNTAS.length) {
+      quiz.innerHTML = '<p class="q-tit">' + esc(q.t) + '<span class="req" aria-hidden="true">*</span></p>' +
+        (q.s ? '<p class="q-sub">' + esc(q.s) + '</p>' : '') +
+        '<div class="campo"><textarea id="qTexto" placeholder="Pode ser em poucas linhas…">' + esc(resp[q.k] || '') + '</textarea></div>' +
+        '<p class="erro" id="qErro">Escreva rapidinho para continuar.</p>' +
+        '<div class="nav">' + voltar + '<button type="button" class="bt" id="qSeguir">OK →</button></div>';
+      var ta = document.getElementById('qTexto');
+      ta.focus();
+      document.getElementById('qSeguir').onclick = function () {
+        var v = ta.value.trim();
+        if (v.length < 2) { document.getElementById('qErro').classList.add('on'); return; }
+        resp[q.k] = v.slice(0, 1000); passo++; render(); rolarParaForm();
+      };
+
+    } else {
+      quiz.innerHTML = '<p class="q-tit">Seus dados<span class="req" aria-hidden="true">*</span></p>' +
+        '<p class="q-sub">Última etapa. Se o seu momento se encaixar, você escolhe o horário da consultoria logo em seguida.</p>' +
+        '<div class="campo"><label for="cNome">Nome completo</label><input id="cNome" autocomplete="name" placeholder="Seu nome" value="' + esc(cad.name) + '"></div>' +
+        '<div class="campo"><label for="cTel">WhatsApp com DDD</label><input id="cTel" type="tel" inputmode="tel" autocomplete="tel" placeholder="(00) 00000-0000" value="' + esc(soDigitos(cad.phone)) + '"></div>' +
+        '<div class="campo"><label for="cEmail">Seu melhor e-mail</label><input id="cEmail" type="email" inputmode="email" autocomplete="email" placeholder="voce@empresa.com" value="' + esc(cad.email) + '"></div>' +
+        '<p class="erro" id="qErro">Confira nome, WhatsApp e e-mail.</p>' +
+        '<div class="nav">' + voltar + '<button type="button" class="bt" id="qEnviar">Enviar aplicação →</button></div>' +
+        '<p class="hint" style="text-align:center;margin-top:16px">🔒 Seus dados estão seguros. Não enviamos spam.</p>';
+      var campoTel = document.getElementById('cTel');
+      function mascara() {
+        var d = soDigitos(campoTel.value).slice(0, 11), r = d;
+        if (d.length > 2) r = '(' + d.slice(0, 2) + ') ' + d.slice(2);
+        if (d.length > 6) r = '(' + d.slice(0, 2) + ') ' + d.slice(2, d.length - 4) + '-' + d.slice(-4);
+        campoTel.value = r;
+      }
+      campoTel.addEventListener('input', mascara); mascara();
+      document.getElementById('cNome').focus();
+      var botaoEnviar = document.getElementById('qEnviar');
+      function falhar(campoId, msg) {
+        var e = document.getElementById('qErro'); e.textContent = msg; e.classList.add('on');
+        var c = document.getElementById(campoId); if (c) { c.classList.add('invalido'); c.focus(); }
+      }
+      ['cNome', 'cTel', 'cEmail'].forEach(function (id) {
+        document.getElementById(id).addEventListener('input', function () { this.classList.remove('invalido'); document.getElementById('qErro').classList.remove('on'); });
+      });
+      botaoEnviar.onclick = function () {
+        if (botaoEnviar.disabled) return;
+        var n = document.getElementById('cNome').value.trim().replace(/\s+/g, ' ');
+        var m = document.getElementById('cEmail').value.trim().toLowerCase();
+        var t = soDigitos(campoTel.value);
+        var erroNome = validarNome(n); if (erroNome) { falhar('cNome', erroNome); return; }
+        var erroTel = validarTelefone(t); if (erroTel) { falhar('cTel', erroTel); return; }
+        var erroMail = validarEmail(m); if (erroMail) { falhar('cEmail', erroMail); return; }
+        botaoEnviar.disabled = true; botaoEnviar.textContent = 'Verificando…';
+        dominioExiste(m.split('@')[1]).then(function (existe) {
+          if (!existe) {
+            botaoEnviar.disabled = false; botaoEnviar.textContent = 'Enviar aplicação →';
+            falhar('cEmail', 'O domínio desse e-mail não existe. Confira o e-mail.');
+            return;
+          }
+          cad = { name: n, email: m, phone: '55' + t };
+          enviar(botaoEnviar);
+        });
+      };
+    }
+
+    var v = document.getElementById('qVoltar');
+    if (v) v.onclick = function () { passo = Math.max(0, passo - 1); render(); };
+  }
+
+  // ---------------------------------------------------------------------------
+  // VALIDAÇÃO DE CONTATO (barra número e e-mail falsos antes de enviar)
+  // ---------------------------------------------------------------------------
+  var DDDS = [11,12,13,14,15,16,17,18,19,21,22,24,27,28,31,32,33,34,35,37,38,41,42,43,44,45,46,47,48,49,51,53,54,55,61,62,63,64,65,66,67,68,69,71,73,74,75,77,79,81,82,83,84,85,86,87,88,89,91,92,93,94,95,96,97,98,99];
+  var DESCARTAVEIS = ['mailinator.com','guerrillamail.com','guerrillamail.net','10minutemail.com','10minutemail.net','tempmail.com','temp-mail.org','temp-mail.io','yopmail.com','yopmail.fr','trashmail.com','sharklasers.com','dispostable.com','getnada.com','maildrop.cc','fakeinbox.com','mohmal.com','throwawaymail.com','tempr.email','emailondeck.com','mintemail.com','mailnesia.com','spamgourmet.com','tempmailo.com','burnermail.io','mailtemp.net','tmpmail.net','tmpmail.org','inboxkitten.com','grr.la','guerrillamailblock.com','pokemail.net','spam4.me','trbvm.com','mail-temp.com','tempail.com','minutemail.com','mytemp.email','disposablemail.com','email-fake.com','fakemail.net','mailsac.com','tempinbox.com','luxusmail.org','nwytg.net','byom.de'];
+  var TYPOS = { 'gmail.con': 'gmail.com', 'gmail.co': 'gmail.com', 'gmai.com': 'gmail.com', 'gmial.com': 'gmail.com', 'gamil.com': 'gmail.com', 'gmail.cm': 'gmail.com', 'gmaill.com': 'gmail.com', 'gmail.com.br': 'gmail.com', 'hotmail.con': 'hotmail.com', 'hotmal.com': 'hotmail.com', 'hotmail.co': 'hotmail.com', 'hotmai.com': 'hotmail.com', 'hotmail.cm': 'hotmail.com', 'outlok.com': 'outlook.com', 'outlook.con': 'outlook.com', 'outloo.com': 'outlook.com', 'yahoo.con': 'yahoo.com', 'yaho.com': 'yahoo.com', 'icloud.con': 'icloud.com', 'iclod.com': 'icloud.com', 'live.con': 'live.com' };
+
+  function validarNome(n) {
+    if (n.length < 3) return 'Digite o seu nome completo.';
+    if (n.split(' ').length < 2) return 'Digite nome e sobrenome.';
+    if (!/^[a-zà-ÿ' .-]+$/i.test(n)) return 'O nome só pode ter letras.';
+    if (/^(\w)\1+$/i.test(n.replace(/\s/g, ''))) return 'Esse nome não parece real.';
+    return '';
+  }
+  function validarTelefone(d) {
+    if (!/^\d{10,11}$/.test(d)) return 'Digite o WhatsApp com DDD, por exemplo (31) 99999-0000.';
+    var ddd = +d.slice(0, 2), num = d.slice(2);
+    if (DDDS.indexOf(ddd) < 0) return 'Esse DDD não existe. Confira o número.';
+    if (num.length === 9 && num[0] !== '9') return 'Celular com 9 dígitos precisa começar com 9.';
+    if (num.length === 8 && !/^[2-5]/.test(num)) return 'Esse número não parece válido. Confira o WhatsApp.';
+    var corpo = num.length === 9 ? num.slice(1) : num;
+    var falso = 'Esse número não parece real. Confira o WhatsApp.';
+    if (/^(\d)\1+$/.test(corpo)) return falso;                                   // 99999999
+    if (new Set(corpo.split('')).size <= 2) return falso;                           // 90909090, 12121212
+    if ('01234567890123456789'.indexOf(corpo) > -1 || '98765432109876543210'.indexOf(corpo) > -1) return falso;   // sequências
+    if (/^(\d{2})\1{3}$/.test(corpo) || /^(\d{4})\1$/.test(corpo)) return falso;  // 12121212, 12341234
+    return '';
+  }
+  function validarEmail(m) {
+    if (!/^[a-z0-9._%+\-]+@[a-z0-9\-]+(\.[a-z0-9\-]+)*\.[a-z]{2,}$/.test(m)) return 'Digite um e-mail válido.';
+    var partes = m.split('@'), local = partes[0], dom = partes[1];
+    if (/\.\./.test(m) || /^\./.test(local) || /\.$/.test(local)) return 'Digite um e-mail válido.';
+    if (TYPOS[dom]) return 'Você quis dizer ' + local + '@' + TYPOS[dom] + '? Corrija o e-mail.';
+    if (DESCARTAVEIS.some(function (x) { return dom === x || dom.slice(-x.length - 1) === '.' + x; })) return 'E-mails temporários não são aceitos. Use o seu e-mail principal.';
+    if (/^(teste|test|asdf|qwerty|abc|xyz|aaa|email|exemplo|example|naotenho|nao|sem)(\d*)$/.test(local) && !/^(gmail|hotmail|outlook|yahoo|icloud|live|uol|bol|terra)\./.test(dom)) return 'Esse e-mail não parece real. Use o seu e-mail principal.';
+    if (/^(example|exemplo|teste|test|email|mail|dominio|domain)\./.test(dom)) return 'Esse e-mail não parece real. Use o seu e-mail principal.';
+    return '';
+  }
+  // Checa se o domínio recebe e-mail (MX) ou ao menos existe (A), via DNS over
+  // HTTPS. Falha de rede ou resposta estranha = não bloqueia.
+  function dominioExiste(dom) {
+    var cache = {};
+    try { cache = JSON.parse(sessionStorage.getItem('xpn_dns') || '{}') || {}; } catch (e) {}
+    if (dom in cache) return Promise.resolve(cache[dom]);
+    function consulta(tipo) {
+      return fetch('https://dns.google/resolve?name=' + encodeURIComponent(dom) + '&type=' + tipo, { headers: { accept: 'application/dns-json' } })
+        .then(function (r) { return r.ok ? r.json() : null; });
+    }
+    var limite = new Promise(function (res) { setTimeout(function () { res(null); }, 3500); });
+    return Promise.race([consulta('MX').then(function (j) {
+      if (!j || typeof j.Status !== 'number') return null;
+      if (j.Status === 3) return false;                                    // NXDOMAIN
+      if (Array.isArray(j.Answer) && j.Answer.length) return true;
+      return consulta('A').then(function (a) {
+        if (!a || typeof a.Status !== 'number') return null;
+        if (a.Status === 3) return false;
+        return Array.isArray(a.Answer) && a.Answer.length > 0;
+      });
+    }), limite]).then(function (ok) {
+      if (ok === null) return true;
+      try { cache[dom] = ok; sessionStorage.setItem('xpn_dns', JSON.stringify(cache)); } catch (e) {}
+      return ok;
+    }).catch(function () { return true; });
+  }
+
+  // Teclado: letra escolhe a opção; Enter avança (Ctrl/Cmd+Enter no texto).
+  document.addEventListener('keydown', function (e) {
+    if (enviada || passo >= PERGUNTAS.length) {
+      if (e.key === 'Enter' && !enviada && passo === PERGUNTAS.length && e.target && e.target.tagName === 'INPUT') {
+        e.preventDefault(); var b = document.getElementById('qEnviar'); if (b) b.click();
+      }
+      return;
+    }
+    var q = PERGUNTAS[passo];
+    if (q.texto) {
+      if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) { e.preventDefault(); var s = document.getElementById('qSeguir'); if (s) s.click(); }
+      return;
+    }
+    if (q.multi && e.key === 'Enter') { e.preventDefault(); var sg = document.getElementById('qSeguir'); if (sg) sg.click(); return; }
+    if (e.target && /INPUT|TEXTAREA/.test(e.target.tagName)) return;
+    var i = e.key.length === 1 ? e.key.toUpperCase().charCodeAt(0) - 65 : -1;
+    if (i >= 0 && i < q.o.length) {
+      var opt = quiz.querySelector('.op[data-i="' + i + '"]'); if (opt) opt.click();
+    }
+  });
+
+  // Tela de transição (não é campo): aparece assim que a pessoa envia, enquanto
+  // o CRM responde. Fica no mínimo 1,6s para a mudança não parecer um "pulo".
+  function telaTransicao() {
+    quiz.innerHTML = '<div class="loading" role="status"><div class="spin" aria-hidden="true"></div>' +
+      '<b style="color:var(--ink);font-size:18px">Analisando as suas respostas…</b>' +
+      '<span>Só um instante. Estamos verificando se o seu momento se encaixa na consultoria.</span></div>';
+  }
+
+  function enviar(botao) {
+    if (enviada) return;
+    botao.disabled = true; botao.textContent = 'Enviando…';
+    var inicioTransicao = Date.now();
+    telaTransicao();
+    var payload = {};
+    Object.keys(resp).forEach(function (k) { payload[k] = Array.isArray(resp[k]) ? resp[k].join(', ') : resp[k]; });
+    payload.name = cad.name; payload.email = cad.email; payload.phone = cad.phone;
+    ['utm_source','utm_medium','utm_campaign','utm_content','utm_term',
+     'gclid','fbclid','ttclid','msclkid','li_fat_id'].forEach(function (k) { var v = par.get(k); if (v) payload[k] = v; });
+    payload.landing_page = window.location.href;
+    payload.referrer = document.referrer || '';
+    payload.source = CONFIG.FORM_NAME;
+    payload.form_id = CONFIG.FORM_ID;
+    payload.form_name = CONFIG.FORM_NAME;
+
+    fetch(CONFIG.CRM_ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) })
+      .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json().catch(function () { return {}; }); })
+      .then(function (corpo) {
+        enviada = true;
+        var token = (corpo && typeof corpo.booking_token === 'string') ? corpo.booking_token : '';
+        var qual = qualifica();
+        var inv = resp.investimento_mensal || '';
+        var eid = 'vsl_' + Date.now() + '_' + Math.random().toString(36).slice(2, 8);
+        try { sessionStorage.setItem(CONFIG.CHAVE, JSON.stringify({ token: token, qual: qual, inv: inv, eid: eid })); } catch (e) {}
+        push({ event: 'aplicacao_vsl_enviada', investimento: inv, faturamento: resp.capital_disponivel || '', momento: resp.momento || '', qualificado: qual, agenda_liberada: !!token, event_id: eid });
+        try {
+          fbq('track', 'Lead', { content_name: 'Aplicacao VSL', content_category: 'vsl' }, { eventID: eid });
+          if (qual) {
+            fbq('trackCustom', 'Lead_qualificado_geral', { investimento: inv }, { eventID: eid + '-lq' });
+            fbq('trackCustom', 'Lead_qualificado_vsl',   { investimento: inv }, { eventID: eid + '-lq' });
+          }
+        } catch (e) {}
+        var resta = Math.max(0, 1600 - (Date.now() - inicioTransicao));
+        setTimeout(function () { concluir(token, qual, eid); }, resta);
+      })
+      .catch(function () {
+        enviada = false;
+        render();   // volta para a tela de dados com o que a pessoa digitou (botão já volta a "Enviar aplicação")
+        var e = document.getElementById('qErro');
+        if (e) { e.textContent = 'Não conseguimos enviar agora. Confira sua conexão e tente de novo.'; e.classList.add('on'); }
+      });
+  }
+
+  function irParaObrigado(qual, eid) {
+    var qs = new URLSearchParams();
+    qs.set('q', qual ? '1' : '0');
+    var inv = resp.investimento_mensal;
+    if (!inv) { try { inv = (JSON.parse(sessionStorage.getItem(CONFIG.CHAVE) || '{}') || {}).inv; } catch (e) {} }
+    if (inv) qs.set('inv', inv);
+    if (eid) qs.set('lead_id', eid);
+    ['utm_source','utm_medium','utm_campaign','utm_content','utm_term','fbclid','gclid'].forEach(function (k) { var v = par.get(k); if (v) qs.set(k, v); });
+    window.location.href = CONFIG.OBRIGADO_URL + '?' + qs.toString();
+  }
+
+  // Qualificado (fatura > R$20k): agenda inline, no lugar do formulário.
+  // Não qualificado: vai direto para a página de obrigado.
+  function concluir(token, qual, eid) {
+    passo = total; progresso();
+    try { document.dispatchEvent(new Event('xpn:aplicacao-enviada')); } catch (e) {}
+    if (!qual) { irParaObrigado(false, eid); return; }
+    appBox.style.display = 'none';
+    agenda.classList.add('on');
+    if (token) {
+      abrirAgenda(token);
+    } else {
+      // Qualificou na página mas o CRM não devolveu token: não deixa o lead
+      // sem próximo passo.
+      semHorarios('Recebemos sua aplicação.');
+    }
+    document.getElementById('aplicar').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  // Badge de escassez acima da agenda. Alterna frases a cada poucos segundos;
+  // a primeira usa a quantidade REAL de horários que estão na tela.
+  var badge = { frases: ['Poucas vagas disponíveis nos próximos 2 dias', 'Aceitamos só 3 mentores por mês', 'As vagas desta semana estão acabando'], i: 0, timer: null };
+  function badgeMostrar(txt) {
+    var el = document.getElementById('vagasTxt'); if (!el) return;
+    el.classList.add('troca');
+    setTimeout(function () { el.innerHTML = '<i aria-hidden="true"></i>' + esc(txt); el.classList.remove('troca'); }, 250);
+  }
+  function badgeAtualizar(nSlots, nDias) {
+    if (nSlots > 0) {
+      badge.frases[0] = 'Só ' + nSlots + (nSlots === 1 ? ' horário disponível' : ' horários disponíveis') +
+        ' nos próximos ' + nDias + (nDias === 1 ? ' dia' : ' dias');
+      if (badge.i === 0) badgeMostrar(badge.frases[0]);
+    }
+    if (!badge.timer) badge.timer = setInterval(function () { badge.i = (badge.i + 1) % badge.frases.length; badgeMostrar(badge.frases[badge.i]); }, 4500);
+  }
+
+  // Aviso discreto (toast) no rodapé.
+  var toastTimer = null;
+  function toast(html, ms) {
+    var t = document.getElementById('toast'); if (!t) return;
+    t.innerHTML = html; t.classList.add('on');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { t.classList.remove('on'); }, ms || 4200);
+  }
+
+  function rpc(nome, body) {
+    return fetch(CONFIG.RPC_BASE + nome, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', apikey: CONFIG.ANON_KEY, Authorization: 'Bearer ' + CONFIG.ANON_KEY },
+      body: JSON.stringify(body)
+    }).then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); });
+  }
+
+  // ---------------------------------------------------------------------------
+  // SELETOR DE HORÁRIOS
+  // ---------------------------------------------------------------------------
+  var TZ = 'America/Sao_Paulo';
+  function diaChave(d) { return d.toLocaleDateString('pt-BR', { timeZone: TZ }); }
+  function diaRotulo(d) {
+    var hoje = new Date(), amanha = new Date(Date.now() + 864e5);
+    if (diaChave(d) === diaChave(hoje)) return 'Hoje';
+    if (diaChave(d) === diaChave(amanha)) return 'Amanhã';
+    var t = d.toLocaleDateString('pt-BR', { timeZone: TZ, weekday: 'long', day: '2-digit', month: 'long' });
+    return t.charAt(0).toUpperCase() + t.slice(1);
+  }
+  function hora(d) { return d.toLocaleTimeString('pt-BR', { timeZone: TZ, hour: '2-digit', minute: '2-digit' }); }
+  function espalhar(arr, n) {   // n itens distribuídos ao longo do dia (como o CRM faz)
+    if (arr.length <= n) return arr.slice();
+    var out = [], usados = {};
+    for (var g = 0; g < n; g++) { var ix = Math.round(g * (arr.length - 1) / (n - 1)); if (!usados[ix]) { usados[ix] = 1; out.push(arr[ix]); } }
+    return out;
+  }
+  function eidSalvo() { try { return (JSON.parse(sessionStorage.getItem(CONFIG.CHAVE) || '{}') || {}).eid; } catch (e) { return ''; } }
+
+  function semHorarios(msg) {
+    agenda.classList.add('sem-token');
+    document.getElementById('agendaFora').innerHTML = '<b>' + esc(msg || 'Recebemos sua aplicação.') + '</b><br>Nosso time vai entrar em contato pelo WhatsApp para marcar o melhor horário da sua consultoria.';
+    setTimeout(function () { irParaObrigado(true, eidSalvo()); }, 4000);
+  }
+
+  function abrirAgenda(token) {
+    agendaBox.innerHTML = '<div class="loading" role="status"><div class="spin" aria-hidden="true"></div><span>Carregando os horários…</span></div>';
+    rpc('agenda_slots_livres', { p_token: token })
+      .then(function (slots) {
+        if (!Array.isArray(slots)) throw new Error('resposta');
+        if (!slots.length) { semHorarios('Não há horários livres agora.'); return; }
+        montarAgenda(token, slots);
+      })
+      .catch(function () { semHorarios('Não consegui abrir a agenda agora.'); });
+  }
+
+  function montarAgenda(token, slots) {
+    var porDia = {}, ordem = [];
+    slots.forEach(function (x) {
+      var d = new Date(x.inicio); if (isNaN(d)) return;
+      var k = diaChave(d);
+      if (!porDia[k]) { porDia[k] = []; ordem.push(k); }
+      porDia[k].push(d);
+    });
+    var dias = ordem.map(function (k) {
+      var lista = porDia[k].sort(function (a, b) { return a - b; });
+      return { k: k, rotulo: diaRotulo(lista[0]), slots: espalhar(lista, CONFIG.VISIVEIS_POR_DIA), ocultos: {} };
+    });
+    var st = { token: token, dias: dias, aberto: dias[0].k, sel: null, reservando: false };
+
+    function visiveis(d) { return d.slots.filter(function (x) { return !d.ocultos[x.getTime()]; }); }
+    function total() { return st.dias.reduce(function (n, d) { return n + visiveis(d).length; }, 0); }
+
+    function render() {
+      var html = '<h3>Escolha o melhor horário</h3><p class="sub">São 60 minutos, por chamada de vídeo. Horário de Brasília.</p>';
+      st.dias.forEach(function (d) {
+        var v = visiveis(d); if (!v.length) return;
+        var ab = st.aberto === d.k;
+        html += '<div class="dia' + (ab ? ' aberto' : '') + '" data-k="' + esc(d.k) + '">' +
+          '<button type="button" class="dia-h" aria-expanded="' + ab + '"><span>' + esc(d.rotulo) + '</span><small>' + v.length + (v.length === 1 ? ' horário' : ' horários') + '</small></button>' +
+          (ab ? '<div class="slots">' + v.map(function (x) {
+            var on = st.sel && st.sel.getTime() === x.getTime();
+            return '<button type="button" class="slot' + (on ? ' sel' : '') + '" data-t="' + x.getTime() + '" aria-pressed="' + !!on + '">' + hora(x) + '</button>';
+          }).join('') + '</div>' : '') + '</div>';
+      });
+      if (st.sel) {
+        html += '<div class="confirmar"><button type="button" class="bt" id="agConfirmar"' + (st.reservando ? ' disabled' : '') + '>' +
+          (st.reservando ? 'Confirmando…' : 'Confirmar ' + diaRotulo(st.sel).toLowerCase() + ' às ' + hora(st.sel)) + '</button></div>';
+      }
+      agendaBox.innerHTML = html;
+      agendaBox.querySelectorAll('.dia-h').forEach(function (b) {
+        b.onclick = function () { var k = b.parentNode.getAttribute('data-k'); st.aberto = st.aberto === k ? null : k; render(); };
+      });
+      agendaBox.querySelectorAll('.slot').forEach(function (b) {
+        b.onclick = function () { st.sel = new Date(+b.getAttribute('data-t')); render(); };
+      });
+      var c = document.getElementById('agConfirmar'); if (c) c.onclick = confirmar;
+      badgeAtualizar(total(), st.dias.filter(function (d) { return visiveis(d).length; }).length);
+    }
+
+    // Um horário por dia some enquanto a pessoa escolhe (só nesta sessão), com
+    // aviso discreto. Nunca o horário selecionado, nunca abaixo de MIN_POR_DIA.
+    function agendarSumico() {
+      st.dias.forEach(function (d, i) {
+        if (visiveis(d).length <= CONFIG.MIN_POR_DIA) return;
+        var faixa = RAPIDO ? [800, 1200] : CONFIG.SOME_ENTRE_MS;
+        var em = faixa[0] + Math.random() * (faixa[1] - faixa[0]) + i * (RAPIDO ? 600 : 9000);
+        setTimeout(function () {
+          if (st.reservando) return;
+          var cand = visiveis(d).filter(function (x) { return !(st.sel && st.sel.getTime() === x.getTime()); });
+          if (visiveis(d).length <= CONFIG.MIN_POR_DIA || !cand.length) return;
+          var alvo = cand[Math.floor(Math.random() * cand.length)];
+          var el = agendaBox.querySelector('.slot[data-t="' + alvo.getTime() + '"]');
+          if (el) el.classList.add('some');
+          setTimeout(function () { d.ocultos[alvo.getTime()] = 1; render(); }, el ? 380 : 0);
+          toast('O horário de <b>' + esc(diaRotulo(alvo).toLowerCase()) + ' às ' + esc(hora(alvo)) + '</b> acabou de ficar indisponível.');
+          push({ event: 'agenda_horario_sumiu', dia: d.k });
+        }, em);
+      });
+    }
+
+    function confirmar() {
+      if (!st.sel || st.reservando) return;
+      st.reservando = true; render();
+      rpc('agenda_reservar_slot', { p_token: st.token, p_inicio: st.sel.toISOString() })
+        .then(function (r) {
+          if (r && r.ok) {
+            try { sessionStorage.setItem(CONFIG.CHAVE, JSON.stringify(Object.assign({}, JSON.parse(sessionStorage.getItem(CONFIG.CHAVE) || '{}'), { agendou: true }))); } catch (e) {}
+            push({ event: 'reuniao_agendada_vsl', inicio: r.inicio, event_id: eidSalvo() });
+            try { fbq('track', 'Schedule', { content_name: 'Consultoria VSL' }, { eventID: 'sched_' + eidSalvo() }); } catch (e) {}
+            agendaBox.innerHTML = '<div class="ag-ok"><div class="ic">✅</div><b>Seu horário está confirmado!</b><p>' +
+              esc(diaRotulo(st.sel)) + ' às ' + esc(hora(st.sel)) + ' · com ' + esc(r.responsavel || 'nosso time') + '. Você recebe a confirmação no WhatsApp e no e-mail.</p></div>';
+            document.querySelector('.agenda .pos').textContent = 'Levando você para a próxima etapa…';
+            setTimeout(function () { irParaObrigado(true, eidSalvo()); }, 1800);
+            return;
+          }
+          st.reservando = false;
+          var erro = r && r.erro;
+          if (erro === 'horario_ocupado' || erro === 'horario_fora_da_janela') {
+            toast('Esse horário acabou de ser reservado por outra pessoa. <b>Escolha outro.</b>', 5000);
+            st.sel = null;
+            rpc('agenda_slots_livres', { p_token: st.token }).then(function (slots) {
+              if (!Array.isArray(slots) || !slots.length) { semHorarios('Não há horários livres agora.'); return; }
+              var novos = {};
+              slots.forEach(function (x) { novos[new Date(x.inicio).getTime()] = 1; });
+              st.dias.forEach(function (d) { d.slots.forEach(function (x) { if (!novos[x.getTime()]) d.ocultos[x.getTime()] = 1; }); });
+              render();
+            }).catch(function () { render(); });
+            return;
+          }
+          if (erro === 'link_invalido') { semHorarios('Esse link de agenda expirou.'); return; }
+          toast('Algo deu errado aqui do nosso lado. <b>Tente de novo.</b>');
+          render();
+        })
+        .catch(function () { st.reservando = false; toast('Sem conexão agora. <b>Tente de novo.</b>'); render(); });
+    }
+
+    render();
+    agendarSumico();
+  }
+
+  // Recarregou depois de aplicar: volta direto para a agenda (token é de uso único).
+  var salvo = null;
+  try { salvo = JSON.parse(sessionStorage.getItem(CONFIG.CHAVE) || 'null'); } catch (e) {}
+  if (salvo && salvo.agendou) { irParaObrigado(true, salvo.eid); }
+  else if (salvo && salvo.qual && salvo.token) { enviada = true; concluir(salvo.token, true, salvo.eid); }
+  else render();
+})();
+</script>
+
+<script>
+// Clique nos CTAs (dataLayer)
+document.addEventListener('click', function (e) {
+  var a = e.target.closest && e.target.closest('[data-cta]');
+  if (!a) return;
+  try { window.dataLayer = window.dataLayer || []; window.dataLayer.push({ event: 'cta_click', funil: 'vsl_aplicacao', variante: 'vsl-c', posicao: a.getAttribute('data-cta') }); } catch (err) {}
+});
+</script>
+</body>
+</html>
