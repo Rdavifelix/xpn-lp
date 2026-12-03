@@ -2,7 +2,6 @@
 <!--
   VARIANTE /vsl-50k/: cópia de /vsl/ com a tarja "mais de R$50.000 por mês".
   Mesmo form, mesma agenda, mesma régua (qualifica()) e mesma página de obrigado (/vsl/obrigado/).
-  No dataLayer os eventos saem com variante: '50k'.
 
   MÁQUINA DE REUNIÕES · VSL + Aplicação (modelo "stryker-digital.com/b/vsl")
   Dinâmica da página de referência, reproduzida aqui:
@@ -676,7 +675,7 @@ body.com-barra{padding-bottom:88px}
   function soDigitos(t) { return String(t || '').replace(/\D/g, '').replace(/^55(?=\d{10,11}$)/, ''); }
   function letra(i) { return String.fromCharCode(65 + i); }
   function progresso() { bar.style.width = Math.round(Math.min(passo, total) / total * 100) + '%'; }
-  function push(ev) { try { window.dataLayer = window.dataLayer || []; ev.funil = CONFIG.FUNIL; ev.variante = '50k'; window.dataLayer.push(ev); } catch (e) {} }
+  function push(ev) { try { window.dataLayer = window.dataLayer || []; ev.funil = CONFIG.FUNIL; window.dataLayer.push(ev); } catch (e) {} }
   function rolarParaForm() {
     var r = appBox.getBoundingClientRect();
     if (r.top < 0 || r.top > window.innerHeight * 0.5) document.getElementById('aplicar').scrollIntoView({ behavior: 'smooth', block: 'start' });
