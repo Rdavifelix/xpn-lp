@@ -148,15 +148,16 @@ a{color:inherit}
 h1{margin:0;font-size:clamp(24px,3.6vw,38px);line-height:1.25;font-weight:800;letter-spacing:-.02em;text-align:center;text-wrap:balance}
 .hero-sub{margin:0;font-size:clamp(17px,2.2vw,22px);line-height:1.5;color:var(--ink-2);text-align:center;max-width:720px;text-wrap:pretty}
 .hero-sub strong{color:var(--ink);font-weight:700}
-.hero-prova{margin:-8px 0 0;font-size:15px;color:#9a9ca3;text-align:center;font-weight:500}
+.hero-prova{margin:-6px 0 0;font-size:15px;color:#9a9ca3;text-align:center;font-weight:500}
 .hero-prova b{color:var(--cta);font-weight:800}
 
-.vsl{position:relative;width:100%;background:#000;border-radius:4px;margin-top:8px;overflow:hidden;min-height:200px}
+.vsl{position:relative;width:100%;max-width:760px;background:#000;border-radius:4px;margin-top:8px;overflow:hidden;min-height:200px}
 .vsl vturb-smartplayer{display:block;margin:0 auto;width:100%}
-.vsl-note{margin:0;font-size:17px;color:var(--ink-2);text-align:center}
+.form-nota{margin:6px 0 0;max-width:640px;font-size:16px;line-height:1.55;color:var(--ink-2);text-align:center;text-wrap:pretty}
+.form-nota strong{color:var(--ink)}
 
 /* ---------------- APLICAÇÃO ---------------- */
-.form-head{width:100%;max-width:640px;margin-top:24px;display:flex;flex-direction:column;gap:14px;align-items:center}
+.form-head{width:100%;max-width:640px;margin-top:10px;display:flex;flex-direction:column;gap:14px;align-items:center}
 .form-head h2{margin:0;font-size:clamp(26px,3.6vw,36px);line-height:1.18;font-weight:700;letter-spacing:-.01em;text-align:center;text-wrap:balance}
 .form-head p{margin:0;font-size:18px;line-height:1.55;color:var(--ink-2);text-align:center;text-wrap:pretty}
 .form-head p strong{color:var(--ink)}
@@ -341,19 +342,15 @@ body.com-barra{padding-bottom:88px}
   .page{padding:14px 12px 64px}
   .hero{gap:12px}
   .hero > .eyebrow{font-size:10.5px;letter-spacing:.1em;padding:6px 10px;line-height:1.35}
-  h1{font-size:clamp(21px,6.3vw,25px);line-height:1.22;letter-spacing:-.025em;text-wrap:pretty}
+  h1{font-size:clamp(20px,5.8vw,23px);line-height:1.2;letter-spacing:-.025em;text-wrap:pretty}
   h1 .hl{padding:0 4px}
-  /* Ordem no celular: tarja → headline → VÍDEO → "ligue o som" → sub → prova → aplicação */
-  .hero > .eyebrow{order:0}
-  .hero > h1{order:1}
-  .hero > .vsl{order:2;margin:2px -12px 0;width:calc(100% + 24px);border-radius:0}
-  .hero > .vsl-note{order:3;font-size:13px;color:var(--ink-3)}
-  .hero > .hero-sub{order:4;font-size:15px;line-height:1.45;margin-top:6px}
-  .hero > .hero-prova{order:5;font-size:12.5px;margin:-4px 0 0}
-  .hero > .form-head{order:6;margin-top:14px}
-  .hero > .form-shell{order:7}
-  .form-head h2{font-size:23px}
-  .form-head p{font-size:15px}
+  /* Ordem no celular (igual ao desktop): tarja → headline → sub → VÍDEO → prova → título da aplicação → formulário */
+  .hero > .vsl{margin:2px -12px 0;width:calc(100% + 24px);max-width:none;border-radius:0}
+  .hero-sub{font-size:14.5px;line-height:1.4}
+  .hero-prova{font-size:12.5px;margin:0}
+  .form-head{margin-top:6px}
+  .form-nota{font-size:14px}
+  .form-head h2{font-size:20px}
   .form-shell{padding:6px}
   .grid3,.wall{grid-template-columns:1fr}
   .app{padding:10px 18px 26px}
@@ -378,8 +375,7 @@ body.com-barra{padding-bottom:88px}
   <section class="hero">
     <p class="eyebrow">Para empresários e sócios que faturam R$20.000+ por mês</p>
     <h1>O Sistema Que Faz Seus Leads Chegarem na Reunião <span class="hl">Prontos Para Comprar</span></h1>
-    <p class="hero-sub">Neste vídeo curto, você vai ver o sistema que usamos com mais de 180 empresários para gerar reuniões qualificadas todos os dias e <strong>encher a agenda do time comercial só com quem está pronto para comprar</strong> — sem postar todo dia, sem prospecção manual e sem anúncio que não converte.</p>
-    <p class="hero-prova">Responsável por mais de <b>3.500</b> reuniões de venda na nossa própria agenda.</p>
+    <p class="hero-sub">Veja no vídeo como mais de 180 empresários <strong>enchem a agenda com reuniões qualificadas todos os dias</strong> — sem postar conteúdo e sem prospecção manual.</p>
 
     <div class="vsl" id="assista">
       <vturb-smartplayer id="vid-6a03bcb82b686c56bf033ea1" style="display:block;margin:0 auto;width:100%;"></vturb-smartplayer>
@@ -390,12 +386,11 @@ body.com-barra{padding-bottom:88px}
         document.head.appendChild(s);
       </script>
     </div>
-    <p class="vsl-note">Ligue o som. Assista até o final antes de aplicar.</p>
+    <p class="hero-prova">Responsável por mais de <b>3.500</b> reuniões de venda na nossa agenda neste ano.</p>
 
     <!-- ==================== 2. APLICAÇÃO ==================== -->
     <div class="form-head">
       <h2>Aplique para uma consultoria com um especialista da Máquina de Reuniões</h2>
-      <p>Isto <strong>NÃO</strong> é um curso nem um "pacote de tráfego". Só implementamos a Máquina de Reuniões para empresários que <strong>já têm um produto que vende</strong> e querem um sistema completo de aquisição rodando todo mês — da captação ao fechamento.</p>
     </div>
 
     <div class="form-shell" id="aplicar">
@@ -418,6 +413,8 @@ body.com-barra{padding-bottom:88px}
         <p class="pos">Depois de confirmar o horário você será direcionado para a próxima etapa.</p>
       </div>
     </div>
+
+    <p class="form-nota">Isto <strong>NÃO</strong> é um curso nem um "pacote de tráfego". Só implementamos a Máquina de Reuniões para empresários que <strong>já têm um produto que vende</strong> e querem um sistema completo de aquisição rodando todo mês — da captação ao fechamento.</p>
   </section>
 
   <!-- ==================== 3. PROVAS (3 cards) ==================== -->
