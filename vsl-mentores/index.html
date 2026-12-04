@@ -11,7 +11,8 @@
        opções com letra (A, B, C…), barra de progresso, Enter avança, Voltar.
     5. Agenda CONDICIONAL: aparece inline, no lugar do formulário, logo depois
        da última resposta — SÓ para quem fatura acima de R$20.000/mês.
-       Quem não se qualifica é redirecionado para a página de obrigado.
+       Quem não se qualifica ou sai sem horário vai para a página de cadastro
+       recebido (aqui, a própria obrigado/ com ?q≠1); só ?q=1 diz "agendada".
     6. Prova: 3 cards de clientes, CTA, parede de provas (4 cards iguais), CTA,
        lista de resultados de clientes, CTA, fundadores, disclaimers, rodapé.
 
@@ -426,6 +427,7 @@ body.com-barra{padding-bottom:88px}
         <div class="ag" id="agendaNativa" aria-live="polite"></div>
         <div class="fora" id="agendaFora"></div>
         <p class="pos">Depois de confirmar o horário você será direcionado para a próxima etapa.</p>
+        <p class="pos"><a href="#" id="semHorarioBom">Nenhum desses horários serve para mim</a></p>
       </div>
     </div>
   </section>
@@ -910,7 +912,7 @@ body.com-barra{padding-bottom:88px}
 
   function irParaObrigado(qual, eid) {
     var qs = new URLSearchParams();
-    qs.set('q', qual ? '1' : '0');
+    qs.set('q', qual === 'sem-agenda' ? '2' : (qual ? '1' : '0'));   // 1 agendou · 2 qualificou sem agendar · 0 não qualificou
     var inv = resp.investimento_mensal;
     if (!inv) { try { inv = (JSON.parse(sessionStorage.getItem(CONFIG.CHAVE) || '{}') || {}).inv; } catch (e) {} }
     if (inv) qs.set('inv', inv);
@@ -920,7 +922,7 @@ body.com-barra{padding-bottom:88px}
   }
 
   // Qualificado (fatura > R$20k): agenda inline, no lugar do formulário.
-  // Não qualificado: vai direto para a página de obrigado.
+  // Não qualificado: vai direto para a página de cadastro recebido.
   function concluir(token, qual, eid) {
     passo = total; progresso();
     try { document.dispatchEvent(new Event('xpn:aplicacao-enviada')); } catch (e) {}
@@ -995,7 +997,7 @@ body.com-barra{padding-bottom:88px}
   function semHorarios(msg) {
     agenda.classList.add('sem-token');
     document.getElementById('agendaFora').innerHTML = '<b>' + esc(msg || 'Recebemos sua aplicação.') + '</b><br>Nosso time vai entrar em contato pelo WhatsApp para marcar o melhor horário da sua consultoria.';
-    setTimeout(function () { irParaObrigado(true, eidSalvo()); }, 4000);
+    setTimeout(function () { irParaObrigado('sem-agenda', eidSalvo()); }, 4000);
   }
 
   function abrirAgenda(token) {
@@ -1113,6 +1115,16 @@ body.com-barra{padding-bottom:88px}
     render();
     agendarSumico();
   }
+
+  // "Nenhum desses horários serve": sai sem agendar, para a página de cadastro recebido.
+  var semBom = document.getElementById('semHorarioBom');
+  if (semBom) semBom.onclick = function (ev) {
+    ev.preventDefault();
+    var s = null; try { s = JSON.parse(sessionStorage.getItem(CONFIG.CHAVE) || 'null'); } catch (e) {}
+    if (s && s.agendou) return;
+    push({ event: 'agenda_sem_horario_bom', event_id: eidSalvo() });
+    irParaObrigado('sem-agenda', eidSalvo());
+  };
 
   // Recarregou depois de aplicar: volta direto para a agenda (token é de uso único).
   var salvo = null;
