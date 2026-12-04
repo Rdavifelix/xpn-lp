@@ -513,6 +513,7 @@ body.com-barra{padding-bottom:84px}
         <div class="ag" id="agendaNativa" aria-live="polite"></div>
         <div class="fora" id="agendaFora"></div>
         <p class="pos">Depois de confirmar o horário você será direcionado para a próxima etapa.</p>
+        <p class="pos"><a href="#" id="semHorarioBom">Nenhum desses horários serve para mim</a></p>
       </div>
     </div>
       <p class="lock">🔒 Usamos seus dados só para confirmar a sua consultoria. Sem spam.</p>
@@ -929,6 +930,7 @@ body.com-barra{padding-bottom:84px}
     MIN_POR_DIA: 4,           // nunca "some" abaixo disto
     SOME_ENTRE_MS: [12000, 25000],   // quando o 1º horário some (aleatório na faixa)
     OBRIGADO_URL: '../vsl/obrigado/',
+    CADASTRO_URL: '../vsl/cadastro/',   // cadastrou e não agendou
     FUNIL: 'vsl_aplicacao',
     CHAVE: 'xpn_vsl_aplicacao'
   };
@@ -1243,13 +1245,13 @@ body.com-barra{padding-bottom:84px}
 
   function irParaObrigado(qual, eid) {
     var qs = new URLSearchParams();
-    qs.set('q', qual ? '1' : '0');
+    qs.set('q', qual === 'sem-agenda' ? '2' : (qual ? '1' : '0'));   // 1 agendou · 2 qualificou sem agendar · 0 não qualificou
     var inv = resp.investimento_mensal;
     if (!inv) { try { inv = (JSON.parse(sessionStorage.getItem(CONFIG.CHAVE) || '{}') || {}).inv; } catch (e) {} }
     if (inv) qs.set('inv', inv);
     if (eid) qs.set('lead_id', eid);
     ['utm_source','utm_medium','utm_campaign','utm_content','utm_term','fbclid','gclid'].forEach(function (k) { var v = par.get(k); if (v) qs.set(k, v); });
-    window.location.href = CONFIG.OBRIGADO_URL + '?' + qs.toString();
+    window.location.href = (qual === true ? CONFIG.OBRIGADO_URL : CONFIG.CADASTRO_URL) + '?' + qs.toString();
   }
 
   // Qualificado (fatura > R$20k): agenda inline, no lugar do formulário.
@@ -1328,7 +1330,7 @@ body.com-barra{padding-bottom:84px}
   function semHorarios(msg) {
     agenda.classList.add('sem-token');
     document.getElementById('agendaFora').innerHTML = '<b>' + esc(msg || 'Recebemos sua aplicação.') + '</b><br>Nosso time vai entrar em contato pelo WhatsApp para marcar o melhor horário da sua consultoria.';
-    setTimeout(function () { irParaObrigado(true, eidSalvo()); }, 4000);
+    setTimeout(function () { irParaObrigado('sem-agenda', eidSalvo()); }, 4000);
   }
 
   function abrirAgenda(token) {
@@ -1446,6 +1448,16 @@ body.com-barra{padding-bottom:84px}
     render();
     agendarSumico();
   }
+
+  // "Nenhum desses horários serve": sai sem agendar, para a página de cadastro recebido.
+  var semBom = document.getElementById('semHorarioBom');
+  if (semBom) semBom.onclick = function (ev) {
+    ev.preventDefault();
+    var s = null; try { s = JSON.parse(sessionStorage.getItem(CONFIG.CHAVE) || 'null'); } catch (e) {}
+    if (s && s.agendou) return;
+    push({ event: 'agenda_sem_horario_bom', event_id: eidSalvo() });
+    irParaObrigado('sem-agenda', eidSalvo());
+  };
 
   // Recarregou depois de aplicar: volta direto para a agenda (token é de uso único).
   var salvo = null;

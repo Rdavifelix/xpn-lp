@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<!--
+  MÁQUINA DE REUNIÕES · VSL — Cadastro recebido (lead que NÃO agendou)
+  Mesma estrutura e identidade da /vsl/obrigado/, mas sem dizer que a
+  consultoria está agendada. Chega aqui, vindo das páginas de VSL:
+    - ?q=0: não se qualificou para a agenda (ex.: "só pesquisando");
+    - ?q=2: qualificou, mas saiu sem horário — agenda sem horários/fora do ar,
+            ou clicou em "Nenhum desses horários serve para mim".
+  Quem reservou horário vai para /vsl/obrigado/?q=1.
+  A URL traz ?inv=<investimento mensal>&lead_id=<id>.
+
+  Evento do dataLayer: obrigado_vsl (o mesmo da /vsl/obrigado/), com
+  agendou:false e qualificado:true só no ?q=2.
+  Texto, passos e mensagem do WhatsApp mudam conforme ?q.
+  WhatsApp: número e mensagens ficam em WA_FONE / WA_MSG no script do fim.
+-->
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="robots" content="noindex, nofollow" />
+<title>Cadastro recebido · Máquina de Reuniões</title>
+<link rel="icon" type="image/png" sizes="32x32" href="../../obrigado/assets/favicon-32.png" />
+
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-WBZLWJ8X');</script>
+<!-- End Google Tag Manager -->
+
+<!-- Meta Pixel (o GTM dispara o PageView; fallback em 3s) -->
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
+document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init','764164756172990');
+setTimeout(function(){
+  try{
+    var ok = performance.getEntriesByType('resource').some(function(r){ return r.name.indexOf('facebook.com/tr')>-1 && r.name.indexOf('ev=PageView')>-1; });
+    if(!ok) fbq('track','PageView');
+  }catch(e){}
+},3000);
+(function(){
+  var p = new URLSearchParams(window.location.search);
+  try{ window.dataLayer = window.dataLayer || []; window.dataLayer.push({ event: 'obrigado_vsl', qualificado: p.get('q') === '2', agendou: false, investimento: p.get('inv') || '', event_id: p.get('lead_id') || '', funil: 'vsl_aplicacao' }); }catch(e){}
+})();
+</script>
+<!-- End Meta Pixel -->
+
+<!-- VTurb SmartPlayer (vídeo de próximos passos) -->
+<script>!function(i,n){i._plt=i._plt||(n&&n.timeOrigin?n.timeOrigin+n.now():Date.now())}(window,performance);</script>
+<link rel="preload" href="https://scripts.converteai.net/b538529b-a043-41f8-96cc-3886a55667c2/players/6a0f585dd73d7a41257a84ac/v4/player.js" as="script">
+<link rel="preload" href="https://scripts.converteai.net/lib/js/smartplayer-wc/v4/smartplayer.js" as="script">
+<link rel="dns-prefetch" href="https://cdn.converteai.net">
+<link rel="dns-prefetch" href="https://scripts.converteai.net">
+<link rel="dns-prefetch" href="https://images.converteai.net">
+<link rel="dns-prefetch" href="https://api.vturb.com.br">
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+<style>
+:root{--ink:#16171a;--ink-2:#3d4046;--ink-3:#6c6f76;--line:#e6e6e8;--bg-soft:#f6f6f7;--grifo:#FFE99A;--cta:#FE063B;--ok:#1f8f4e;--wa:#1fa855;--wa-2:#178a45}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{margin:0;padding:0;background:#fff}
+body{font-family:'Inter',system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased;line-height:1.5}
+.page{min-height:100vh;padding:36px 20px 64px;display:flex;flex-direction:column;align-items:center}
+.hl{background-image:linear-gradient(var(--grifo),var(--grifo));background-repeat:no-repeat;background-size:100% .92em;background-position:0 .24em;padding:0 8px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.eyebrow{margin:0;font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-2);text-align:center}
+
+/* Topo */
+.hero{width:100%;max-width:920px;display:flex;flex-direction:column;align-items:center;gap:18px;text-align:center}
+.badge{display:inline-flex;align-items:center;gap:8px;background:#eefaf2;border:1px solid #bfe8cc;color:var(--ok);font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:8px 16px;border-radius:999px}
+h1{margin:0;max-width:760px;font-size:clamp(26px,4.2vw,40px);line-height:1.25;font-weight:800;letter-spacing:-.02em;text-wrap:balance}
+.sub{margin:0;max-width:640px;font-size:clamp(16px,2vw,19px);color:var(--ink-2);text-wrap:pretty}
+.sub strong{color:var(--ink)}
+.assista{margin:6px 0 0;font-size:15px;font-weight:700;color:var(--ink)}
+.assista span{color:var(--cta)}
+.vsl{position:relative;width:100%;max-width:760px;background:#000;border-radius:4px;overflow:hidden}
+.vsl vturb-smartplayer{display:block;margin:0 auto;width:100%}
+.som{margin:0;font-size:13px;color:var(--ink-3)}
+
+/* Próximos passos */
+.passos{width:100%;max-width:760px;margin-top:40px;display:flex;flex-direction:column;gap:16px}
+.passos h2,.bloco h2{margin:0;font-size:clamp(22px,3vw,30px);line-height:1.25;font-weight:800;letter-spacing:-.02em;text-align:center;text-wrap:balance}
+.passos ol{list-style:none;margin:8px 0 0;padding:0;display:flex;flex-direction:column;gap:12px}
+.passos li{display:flex;gap:16px;align-items:flex-start;border:1px solid var(--line);border-radius:6px;padding:18px 20px;text-align:left}
+.passos li i{flex:none;font-style:normal;width:32px;height:32px;border-radius:50%;background:var(--ink);color:#fff;font-size:15px;font-weight:800;display:flex;align-items:center;justify-content:center}
+.passos li b{display:block;font-size:17px;letter-spacing:-.01em}
+.passos li span{display:block;font-size:15px;color:var(--ink-2);margin-top:2px}
+
+/* WhatsApp (ação única da página) */
+.wa-row{display:flex;flex-direction:column;align-items:center;gap:10px;width:100%;margin-top:28px}
+.wa{display:inline-flex;align-items:center;justify-content:center;gap:12px;background:linear-gradient(180deg,#27c063 0%,var(--wa) 55%,var(--wa-2) 100%);color:#fff;font-size:18px;font-weight:700;letter-spacing:-.01em;padding:18px 36px;border-radius:10px;text-decoration:none;text-align:center;box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 1px 2px rgba(6,24,12,.18),0 8px 20px rgba(31,168,85,.30);transition:transform .12s,box-shadow .12s}
+.wa:hover,.wa:focus-visible{transform:translateY(-2px);box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 2px 4px rgba(6,24,12,.2),0 14px 28px rgba(31,168,85,.38)}
+.wa:active{transform:translateY(1px)}
+.wa svg{width:22px;height:22px;flex:none}
+.wa-nota{margin:0;font-size:13px;color:var(--ink-3);text-align:center}
+@media (prefers-reduced-motion:reduce){.wa{transition:none}}
+
+/* Blocos de prova e método */
+.bloco{width:100%;max-width:1120px;margin-top:64px;padding-top:56px;border-top:1px solid var(--line);display:flex;flex-direction:column;align-items:center;gap:28px}
+.bloco-head{display:flex;flex-direction:column;align-items:center;gap:12px;max-width:760px}
+.bloco-head p.txt{margin:0;font-size:16px;color:var(--ink-3);text-align:center}
+.vgrid{width:100%;display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.vcard{border:1px solid var(--line);border-radius:6px;overflow:hidden;background:#fff;display:flex;flex-direction:column}
+.vframe{position:relative;background:#000;aspect-ratio:16/9}
+.vframe iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.vcap{padding:14px 16px;display:flex;flex-direction:column;gap:6px}
+.vcap b{font-size:16px;letter-spacing:-.01em}
+.vcap .r{font-size:14px;font-weight:700}
+.vcap .r em,.rcard .r em{font-style:normal;background:var(--grifo);padding:0 4px}
+.results{width:100%;display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.rcard{border:1px solid var(--line);border-radius:6px;padding:18px;background:#fff;display:flex;flex-direction:column;gap:6px}
+.rcard b{font-size:16px;letter-spacing:-.01em}
+.rcard .r{font-size:14px;font-weight:700}
+.rcard small{font-size:12px;color:var(--ink-3)}
+.metodo{width:100%;display:grid;grid-template-columns:repeat(4,1fr);gap:16px;list-style:none;margin:0;padding:0}
+.metodo li{background:var(--bg-soft);border-radius:6px;padding:22px 20px;display:flex;flex-direction:column;gap:8px}
+.metodo i{font-style:normal;font-size:13px;font-weight:800;letter-spacing:.1em;color:var(--cta)}
+.metodo b{font-size:17px;line-height:1.3;letter-spacing:-.01em}
+.metodo span{font-size:14px;color:var(--ink-2)}
+
+.legal{width:100%;max-width:960px;margin-top:64px;padding-top:32px;border-top:1px solid var(--line);font-size:12px;line-height:1.6;color:var(--ink-3)}
+.legal p{margin:0 0 12px}
+.legal b{color:var(--ink-2)}
+.foot{width:100%;max-width:960px;margin-top:12px;font-size:12px;color:var(--ink-3);display:flex;flex-wrap:wrap;gap:8px 20px}
+.foot a{color:var(--ink-3)}
+
+@media (max-width:980px){
+  .vgrid{grid-template-columns:1fr;max-width:640px}
+  .results,.metodo{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:640px){
+  .page{padding:24px 14px 48px}
+  .hero{gap:14px}
+  .vsl{width:calc(100% + 28px);max-width:none;margin:0 -14px;border-radius:0}
+  .passos{margin-top:32px}
+  .wa{width:100%;padding:18px 20px;font-size:17px}
+  .bloco{margin-top:48px;padding-top:40px}
+  .results,.metodo{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-WBZLWJ8X" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+
+<main class="page">
+
+  <!-- ==================== 1. CONFIRMAÇÃO + VÍDEO ==================== -->
+  <section class="hero">
+    <span class="badge">✅ Cadastro recebido</span>
+    <h1>Recebemos o seu cadastro. <span class="hl">Sua consultoria ainda não está agendada.</span></h1>
+    <p class="sub" id="sub">Nosso time vai analisar as suas respostas e te chamar no <strong>WhatsApp</strong>. Enquanto isso, assista ao vídeo abaixo.</p>
+    <p class="assista"><span>▼</span> Assista agora: são os próximos passos <span>▼</span></p>
+
+    <!-- VÍDEO DE PRÓXIMOS PASSOS (VTurb). Para trocar: mude o ID aqui, no script abaixo e no preload do <head>. -->
+    <div class="vsl">
+      <vturb-smartplayer id="vid-6a0f585dd73d7a41257a84ac" style="display: block; margin: 0 auto; width: 100%;"><div class="vturb-player-placeholder" style="position: relative; width: 100%; padding: 56.25% 0 0; z-index: 0; background-color: black;"></div></vturb-smartplayer>
+      <script type="text/javascript"> var s=document.createElement("script"); s.src="https://scripts.converteai.net/b538529b-a043-41f8-96cc-3886a55667c2/players/6a0f585dd73d7a41257a84ac/v4/player.js", s.async=!0,document.head.appendChild(s); </script>
+    </div>
+    <p class="som">🔊 Ligue o som e assista até o fim.</p>
+  </section>
+
+  <!-- ==================== 2. O QUE ACONTECE AGORA ==================== -->
+  <section class="passos">
+    <h2>O que acontece agora</h2>
+
+    <!-- ?q=2: qualificou, mas saiu sem horário -->
+    <ol id="sem-agenda" hidden>
+      <li><i>1</i><div><b>Marque o seu horário pelo WhatsApp</b><span>Chame o nosso time no botão abaixo e combine o melhor dia e hora para a sua consultoria.</span></div></li>
+      <li><i>2</i><div><b>Assista ao vídeo acima até o fim</b><span>Ele explica os próximos passos e como o nosso time trabalha.</span></div></li>
+      <li><i>3</i><div><b>Anote as suas dúvidas</b><span>Leve para a conversa os números e as dúvidas sobre o seu cenário.</span></div></li>
+    </ol>
+
+    <!-- ?q=0 (ou sem parâmetro): não se qualificou para a agenda -->
+    <ol id="nao-qualificado" hidden>
+      <li><i>1</i><div><b>Assista ao vídeo acima até o fim</b><span>Ele explica os próximos passos e como o nosso time trabalha.</span></div></li>
+      <li><i>2</i><div><b>Fique de olho no WhatsApp</b><span>É por lá que o nosso time vai te chamar, no número que você cadastrou.</span></div></li>
+      <li><i>3</i><div><b>Anote as suas dúvidas</b><span>Leve para a conversa os números e as dúvidas sobre o seu cenário.</span></div></li>
+    </ol>
+
+    <div class="wa-row">
+      <a class="wa" data-wa="topo" href="#" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg><span class="wa-txt">Falar com o time agora</span></a>
+      <p class="wa-nota" id="wa-nota">Não quer esperar? Chame o nosso time agora.</p>
+    </div>
+  </section>
+
+  <!-- ==================== 3. PROVA: depoimentos em vídeo (mesmos da /vsl/) ====================
+       Para trocar um vídeo: mude o ID em drive.google.com/file/d/ID/preview. -->
+  <section class="bloco">
+    <div class="bloco-head">
+      <p class="eyebrow">Enquanto você espera</p>
+      <h2>Veja quem já passou por <span class="hl">essa mesma etapa</span></h2>
+    </div>
+    <div class="vgrid">
+      <article class="vcard">
+        <div class="vframe"><iframe src="https://drive.google.com/file/d/1jHYgX1nTCY5NsRbkWhlJRDksXsbA2hMT/preview" title="Depoimento em vídeo: Murilo Vila Verde" loading="lazy" allow="autoplay; fullscreen" allowfullscreen></iframe></div>
+        <div class="vcap"><b>Murilo Vila Verde</b><span class="r">De R$80k para <em>R$600k/mês</em></span></div>
+      </article>
+      <article class="vcard">
+        <div class="vframe"><iframe src="https://drive.google.com/file/d/1-VziWHHBZMQcIHFl-Its52XEJHYuyv5q/preview" title="Depoimento em vídeo: Matheus Nakaoka" loading="lazy" allow="autoplay; fullscreen" allowfullscreen></iframe></div>
+        <div class="vcap"><b>Matheus Nakaoka</b><span class="r">De R$40k para <em>R$200k/mês</em></span></div>
+      </article>
+      <article class="vcard">
+        <div class="vframe"><iframe src="https://drive.google.com/file/d/1DM14r9PeJrhbek02tMDWiS79307AEwCG/preview" title="Depoimento em vídeo: Vanderson" loading="lazy" allow="autoplay; fullscreen" allowfullscreen></iframe></div>
+        <div class="vcap"><b>Vanderson</b><span class="r"><em>+R$100k na semana</em></span></div>
+      </article>
+    </div>
+    <div class="results">
+      <div class="rcard"><b>Renê Guzmão</b><span class="r">De R$15–20k/mês para <em>R$105–120k/mês</em></span><small>Serviços</small></div>
+      <div class="rcard"><b>Celton Gomes</b><span class="r">De R$30k/mês para <em>R$200–230k/mês</em></span><small>Serviços</small></div>
+      <div class="rcard"><b>Rafa — Barbearia do Rafa</b><span class="r"><em>R$25k investidos → R$525k</em> faturados (ROAS 21x)</span><small>Gestão para barbearias</small></div>
+      <div class="rcard"><b>Pedro Souza</b><span class="r">De R$20k/mês para <em>R$50k em 21 dias</em></span><small>Processo comercial</small></div>
+    </div>
+  </section>
+
+  <!-- ==================== 4. MÉTODO ==================== -->
+  <section class="bloco">
+    <div class="bloco-head">
+      <p class="eyebrow">O que vamos analisar com você</p>
+      <h2>As 4 etapas da Máquina de Reuniões</h2>
+      <p class="txt">Na conversa, o especialista olha em qual delas o seu processo trava hoje.</p>
+    </div>
+    <ol class="metodo">
+      <li><i>01</i><b>Atrair demanda</b><span>Tráfego qualificado chegando todos os dias.</span></li>
+      <li><i>02</i><b>Educar a demanda</b><span>Conteúdo e funil que preparam o lead antes da conversa.</span></li>
+      <li><i>03</i><b>Agendamento educado e qualificado</b><span>Reuniões com quem já entende o valor.</span></li>
+      <li><i>04</i><b>Vendas de alto ticket com baixo esforço</b><span>Fechamentos previsíveis e recorrentes.</span></li>
+    </ol>
+    <div class="wa-row" style="margin-top:8px">
+      <a class="wa" data-wa="final" href="#" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg><span class="wa-txt">Falar com o time agora</span></a>
+    </div>
+  </section>
+
+  <!-- ==================== 5. AVISOS + RODAPÉ ==================== -->
+  <section class="legal">
+    <p><b>Aviso sobre resultados:</b> os cases, depoimentos e números exibidos nesta página são de operações reais de clientes da XPN e servem apenas como ilustração. Não constituem promessa nem garantia de resultado. O desempenho de cada empresa depende de oferta, mercado, investimento, equipe e execução.</p>
+    <p>Este site não é afiliado, endossado ou patrocinado pelo Facebook, Instagram, Google ou qualquer plataforma de mídia social.</p>
+  </section>
+  <footer class="foot">
+    <span>XPN Digital · Belo Horizonte, MG · © 2026 — Todos os direitos reservados.</span>
+    <a href="/privacidade/">Política de Privacidade</a>
+    <a href="/exclusao-de-dados/">Exclusão de dados</a>
+  </footer>
+</main>
+
+<script>
+(function(){
+  // WhatsApp do time (mesmo número da /typ_vsl/). A mensagem muda conforme ?q.
+  var WA_FONE = '5519995029309';
+  var WA_MSG = {
+    q2: 'Oi! Fiz o meu cadastro na Máquina de Reuniões e quero marcar o horário da minha consultoria.',
+    q0: 'Oi! Acabei de fazer o meu cadastro na Máquina de Reuniões e quero falar com o time.'
+  };
+
+  var p = new URLSearchParams(window.location.search);
+  var q2 = p.get('q') === '2';   // qualificou, mas não reservou horário
+  document.getElementById(q2 ? 'sem-agenda' : 'nao-qualificado').hidden = false;
+
+  if (q2) {
+    document.getElementById('sub').innerHTML = 'Você ainda não escolheu um horário. Chame o nosso time no <strong>WhatsApp</strong> para marcar a sua consultoria. Enquanto isso, assista ao vídeo abaixo.';
+    document.getElementById('wa-nota').textContent = 'Se preferir, aguarde: o nosso time também vai te chamar no número que você cadastrou.';
+  }
+
+  var href = 'https://api.whatsapp.com/send/?phone=' + WA_FONE + '&text=' + encodeURIComponent(q2 ? WA_MSG.q2 : WA_MSG.q0) + '&type=phone_number&app_absent=0';
+  [].forEach.call(document.querySelectorAll('a.wa'), function(a){
+    a.href = href;
+    if (q2) a.querySelector('.wa-txt').textContent = 'Marcar meu horário no WhatsApp';
+    a.addEventListener('click', function(){
+      try{ window.dataLayer = window.dataLayer || []; window.dataLayer.push({ event: 'obrigado_vsl_whatsapp', posicao: a.getAttribute('data-wa'), qualificado: q2, agendou: false, funil: 'vsl_aplicacao' }); }catch(e){}
+    });
+  });
+})();
+</script>
+</body>
+</html>
