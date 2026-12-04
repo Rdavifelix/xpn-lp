@@ -928,15 +928,18 @@ h1 .risco::after{content:"";position:absolute;left:-2%;right:-2%;bottom:-.1em;he
         enviada = true;
         var token = (corpo && typeof corpo.booking_token === 'string') ? corpo.booking_token : '';
         var qual = qualifica();
+        var lq = /mais de r\$100\.000|entre r\$50\.000 a r\$100\.000/i.test(resp.capital_disponivel || '');   // lead qualificado (Pixel): R$50k+
         var inv = resp.investimento_mensal || '';
         var eid = 'vsl_' + Date.now() + '_' + Math.random().toString(36).slice(2, 8);
         try { sessionStorage.setItem(CONFIG.CHAVE, JSON.stringify({ token: token, qual: qual, inv: inv, eid: eid })); } catch (e) {}
-        push({ event: 'aplicacao_vsl_enviada', investimento: inv, faturamento: resp.capital_disponivel || '', momento: resp.momento || '', qualificado: qual, agenda_liberada: !!token, event_id: eid });
+        push({ event: 'aplicacao_vsl_enviada', investimento: inv, faturamento: resp.capital_disponivel || '', momento: resp.momento || '', qualificado: qual, lead_qualificado: lq, agenda_liberada: !!token, event_id: eid });
         try {
           fbq('track', 'Lead', { content_name: 'Aplicacao VSL', content_category: 'vsl' }, { eventID: eid });
-          if (qual) {
-            fbq('trackCustom', 'Lead_qualificado_geral', { investimento: inv }, { eventID: eid + '-lq' });
-            fbq('trackCustom', 'Lead_qualificado_vsl',   { investimento: inv }, { eventID: eid + '-lq' });
+          // (04/12) Lead qualificado no Pixel = faturamento de R$50.000+/mês (decisão
+          // do Davi). Não depende da agenda nem do investimento disponível.
+          if (lq) {
+            fbq('trackCustom', 'Lead_qualificado_geral', { faturamento: resp.capital_disponivel, investimento: inv }, { eventID: eid + '-lq' });
+            fbq('trackCustom', 'Lead_qualificado_vsl',   { faturamento: resp.capital_disponivel, investimento: inv }, { eventID: eid + '-lq' });
           }
         } catch (e) {}
         concluir(token, qual, eid);

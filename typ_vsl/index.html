@@ -68,7 +68,8 @@
   (function(){
     var par = new URLSearchParams(window.location.search);
     var fat = (par.get('fat') || '').trim().slice(0, 80);
-    var QUALIFICADO = /mais de r\$100\.000|entre r\$50\.000 a r\$100\.000|entre r\$20\.000 a r\$40\.000/i;
+    // (04/12) Lead qualificado no Pixel = faturamento de R$50.000+/mês (decisão do Davi).
+    var QUALIFICADO = /mais de r\$100\.000|entre r\$50\.000 a r\$100\.000/i;
     if (!fat || !QUALIFICADO.test(fat)) return;
     var eid = par.get('lead_id') || '';
     if (!/^adv_[0-9]+_[a-z0-9]+$/.test(eid)) eid = '';

@@ -1008,7 +1008,9 @@
             push({ event: 'aplicacao_enviada', event_id: eid, faturamento: fat, momento: resp.momento || '', posicao: resp.posicao || '', qualificado: qual, agenda_liberada: !!token });
             try {
               fbq('track', 'Lead', { content_name: CONFIG.LEAD_NOME, content_category: CONFIG.LEAD_CATEGORIA }, { eventID: eid });
-              if (fatQualificado()) {
+              // (04/12) Lead qualificado no Pixel = faturamento de R$50.000+/mês (decisão do
+              // Davi). A régua da AGENDA (fatQualificado, R$20k+) não muda.
+              if (/mais de r\$100\.000|entre r\$50\.000 a r\$100\.000/i.test(fat)) {
                 fbq('trackCustom', 'Lead_qualificado_geral', { faturamento: fat }, { eventID: eid + '-lq' });
                 fbq('trackCustom', 'Lead_qualificado_vsl',   { faturamento: fat }, { eventID: eid + '-lq' });
                 push({ event: 'lead_qualificado', faturamento: fat, event_id: eid + '-lq' });
