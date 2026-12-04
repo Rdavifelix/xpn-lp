@@ -948,7 +948,7 @@ body.com-barra{padding-bottom:88px}
   });
 
   // Tela de transição (não é campo): aparece assim que a pessoa envia, enquanto
-  // o CRM responde. Fica no mínimo 1,6s para a mudança não parecer um "pulo".
+  // o CRM responde. Some assim que a resposta chega (sem espera mínima).
   function telaTransicao() {
     quiz.innerHTML = '<div class="loading" role="status"><div class="spin" aria-hidden="true"></div>' +
       '<b style="color:var(--ink);font-size:18px">Analisando as suas respostas…</b>' +
@@ -958,7 +958,6 @@ body.com-barra{padding-bottom:88px}
   function enviar(botao) {
     if (enviada) return;
     botao.disabled = true; botao.textContent = 'Enviando…';
-    var inicioTransicao = Date.now();
     telaTransicao();
     var payload = {};
     Object.keys(resp).forEach(function (k) { payload[k] = Array.isArray(resp[k]) ? resp[k].join(', ') : resp[k]; });
@@ -988,8 +987,7 @@ body.com-barra{padding-bottom:88px}
             fbq('trackCustom', 'Lead_qualificado_vsl',   { investimento: inv }, { eventID: eid + '-lq' });
           }
         } catch (e) {}
-        var resta = Math.max(0, 1600 - (Date.now() - inicioTransicao));
-        setTimeout(function () { concluir(token, qual, eid); }, resta);
+        concluir(token, qual, eid);
       })
       .catch(function () {
         enviada = false;
@@ -1016,15 +1014,12 @@ body.com-barra{padding-bottom:88px}
     passo = total; progresso();
     try { document.dispatchEvent(new Event('xpn:aplicacao-enviada')); } catch (e) {}
     if (!qual) { irParaObrigado(false, eid); return; }
+    // O CRM não liberou a agenda (sem booking_token, ex.: abaixo da régua de
+    // faturamento do form): direto para a página de cadastro recebido.
+    if (!token) { irParaObrigado(false, eid); return; }
     appBox.style.display = 'none';
     agenda.classList.add('on');
-    if (token) {
-      abrirAgenda(token);
-    } else {
-      // Qualificou na página mas o CRM não devolveu token: não deixa o lead
-      // sem próximo passo.
-      semHorarios('Recebemos sua aplicação.');
-    }
+    abrirAgenda(token);
     document.getElementById('aplicar').scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
 
@@ -1083,10 +1078,10 @@ body.com-barra{padding-bottom:88px}
   }
   function eidSalvo() { try { return (JSON.parse(sessionStorage.getItem(CONFIG.CHAVE) || '{}') || {}).eid; } catch (e) { return ''; } }
 
-  function semHorarios(msg) {
-    agenda.classList.add('sem-token');
-    document.getElementById('agendaFora').innerHTML = '<b>' + esc(msg || 'Recebemos sua aplicação.') + '</b><br>Nosso time vai entrar em contato pelo WhatsApp para marcar o melhor horário da sua consultoria.';
-    setTimeout(function () { irParaObrigado('sem-agenda', eidSalvo()); }, 4000);
+  // Sem horário para oferecer (agenda vazia, fora do ar, link expirado): não
+  // mostra nada na tela, só leva para a página de cadastro recebido (?q=2).
+  function semHorarios() {
+    irParaObrigado('sem-agenda', eidSalvo());
   }
 
   function abrirAgenda(token) {
@@ -1174,10 +1169,7 @@ body.com-barra{padding-bottom:88px}
             try { sessionStorage.setItem(CONFIG.CHAVE, JSON.stringify(Object.assign({}, JSON.parse(sessionStorage.getItem(CONFIG.CHAVE) || '{}'), { agendou: true }))); } catch (e) {}
             push({ event: 'reuniao_agendada_vsl', inicio: r.inicio, event_id: eidSalvo() });
             try { fbq('track', 'Schedule', { content_name: 'Consultoria VSL' }, { eventID: 'sched_' + eidSalvo() }); } catch (e) {}
-            agendaBox.innerHTML = '<div class="ag-ok"><div class="ic">✅</div><b>Seu horário está confirmado!</b><p>' +
-              esc(diaRotulo(st.sel)) + ' às ' + esc(hora(st.sel)) + ' · com ' + esc(r.responsavel || 'nosso time') + '. Você recebe a confirmação no WhatsApp e no e-mail.</p></div>';
-            document.querySelector('.agenda .pos').textContent = 'Levando você para a próxima etapa…';
-            setTimeout(function () { irParaObrigado(true, eidSalvo()); }, 1800);
+            irParaObrigado(true, eidSalvo());   // sem tela intermediária: a confirmação está na página de obrigado
             return;
           }
           st.reservando = false;
