@@ -996,6 +996,17 @@
         payload.form_id = CONFIG.FORM_ID;
         payload.form_name = CONFIG.FORM_NAME;
 
+        // 10/12/2026: o CRM repete Lead/Lead_qualificado no servidor (CAPI) com o MESMO id
+        // do pixel (o Meta junta os dois) e precisa do navegador e dos cookies do Meta.
+        var eidPre = 'adv_' + Date.now() + '_' + Math.random().toString(36).slice(2, 10);
+        var qualPre = fatQualificado();
+        payload.user_agent = navigator.userAgent;
+        var ckMeta = function (n) { var c = document.cookie.match('(?:^|; )' + n + '=([^;]*)'); return c ? decodeURIComponent(c[1]) : ''; };
+        if (ckMeta('_fbp')) payload.fbp = ckMeta('_fbp');
+        if (ckMeta('_fbc')) payload.fbc = ckMeta('_fbc');
+        payload.meta_eventos = [{ n: 'Lead', id: eidPre }].concat(qualPre ? [
+          { n: 'Lead_qualificado_geral', id: eidPre + '-lqg' }, { n: 'Lead_qualificado_vsl', id: eidPre + '-lqv' }] : []);
+
         fetch(CONFIG.CRM_ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) })
           .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json().catch(function () { return {}; }); })
           .then(function (corpo) {
@@ -1003,14 +1014,14 @@
             var token = (corpo && typeof corpo.booking_token === 'string') ? corpo.booking_token : '';
             var qual = qualifica();
             var fat = resp.capital_disponivel || '';
-            var eid = 'adv_' + Date.now() + '_' + Math.random().toString(36).slice(2, 10);
+            var eid = eidPre;
             try { sessionStorage.setItem(CONFIG.CHAVE, JSON.stringify({ token: token, qual: qual, fat: fat, eid: eid })); } catch (e) {}
             push({ event: 'aplicacao_enviada', event_id: eid, faturamento: fat, momento: resp.momento || '', posicao: resp.posicao || '', qualificado: qual, agenda_liberada: !!token });
             try {
               fbq('track', 'Lead', { content_name: CONFIG.LEAD_NOME, content_category: CONFIG.LEAD_CATEGORIA }, { eventID: eid });
               if (fatQualificado()) {
-                fbq('trackCustom', 'Lead_qualificado_geral', { faturamento: fat }, { eventID: eid + '-lq' });
-                fbq('trackCustom', 'Lead_qualificado_vsl',   { faturamento: fat }, { eventID: eid + '-lq' });
+                fbq('trackCustom', 'Lead_qualificado_geral', { faturamento: fat }, { eventID: eid + '-lqg' });
+                fbq('trackCustom', 'Lead_qualificado_vsl',   { faturamento: fat }, { eventID: eid + '-lqv' });
                 push({ event: 'lead_qualificado', faturamento: fat, event_id: eid + '-lq' });
               }
             } catch (e) {}
@@ -1206,7 +1217,9 @@
                 var inicio = st.sel.toISOString();
                 try { sessionStorage.setItem(CONFIG.CHAVE, JSON.stringify(Object.assign({}, salvo(), { agendou: true, inicio: inicio }))); } catch (e) {}
                 push({ event: 'reuniao_agendada', inicio: inicio, event_id: eidSalvo() });
-                try { fbq('track', 'Schedule', { content_name: 'Reuniao Advogados - Mega Conteudo Tributario', content_category: CONFIG.LEAD_CATEGORIA }, { eventID: 'sched_' + eidSalvo() }); } catch (e) {}
+                // 10/12: só dispara quando o CRM mandou o Schedule (agendamento novo) e com o MESMO id;
+            // remarcação/lead repetido vem sem meta_event_id e não conta de novo.
+            try { if (r && r.meta_event_id) fbq('track', 'Schedule', { content_name: 'Reuniao Advogados - Mega Conteudo Tributario', content_category: CONFIG.LEAD_CATEGORIA }, { eventID: r.meta_event_id }); } catch (e) {}
                 agendaBox.innerHTML = '<div class="ag-ok"><div class="ic">✅</div><b>Seu horário está confirmado!</b><p>' +
                   esc(diaRotulo(st.sel)) + ' às ' + esc(hora(st.sel)) + ' · com ' + esc(r.responsavel || 'nosso time') + '. Você recebe a confirmação no WhatsApp e no e-mail.</p></div>';
                 document.querySelector('.agenda .pos').textContent = 'Levando você para a próxima etapa…';

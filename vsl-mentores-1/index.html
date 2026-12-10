@@ -924,6 +924,17 @@ body.com-barra{padding-bottom:88px}
     payload.form_id = CONFIG.FORM_ID;
     payload.form_name = CONFIG.FORM_NAME;
 
+    // 10/12/2026: o CRM repete Lead/Lead_qualificado no servidor (CAPI) com o MESMO id
+    // do pixel (o Meta junta os dois) e precisa do navegador e dos cookies do Meta.
+    var eidPre = 'vsl_' + Date.now() + '_' + Math.random().toString(36).slice(2, 10);
+    var qualPre = !!qualifica();
+    payload.user_agent = navigator.userAgent;
+    var ckMeta = function (n) { var c = document.cookie.match('(?:^|; )' + n + '=([^;]*)'); return c ? decodeURIComponent(c[1]) : ''; };
+    if (ckMeta('_fbp')) payload.fbp = ckMeta('_fbp');
+    if (ckMeta('_fbc')) payload.fbc = ckMeta('_fbc');
+    payload.meta_eventos = [{ n: 'Lead', id: eidPre }].concat(qualPre ? [
+      { n: 'Lead_qualificado_geral', id: eidPre + '-lqg' }, { n: 'Lead_qualificado_vsl', id: eidPre + '-lqv' }] : []);
+
     fetch(CONFIG.CRM_ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) })
       .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json().catch(function () { return {}; }); })
       .then(function (corpo) {
@@ -931,14 +942,14 @@ body.com-barra{padding-bottom:88px}
         var token = (corpo && typeof corpo.booking_token === 'string') ? corpo.booking_token : '';
         var qual = qualifica();
         var inv = resp.investimento_mensal || '';
-        var eid = 'vsl_' + Date.now() + '_' + Math.random().toString(36).slice(2, 8);
+        var eid = eidPre;
         try { sessionStorage.setItem(CONFIG.CHAVE, JSON.stringify({ token: token, qual: qual, inv: inv, eid: eid })); } catch (e) {}
         push({ event: 'aplicacao_vsl_enviada', investimento: inv, faturamento: resp.capital_disponivel || '', momento: resp.momento || '', qualificado: qual, agenda_liberada: !!token, event_id: eid });
         try {
           fbq('track', 'Lead', { content_name: 'Aplicacao VSL Mentores', content_category: 'vsl' }, { eventID: eid });
           if (qual) {
-            fbq('trackCustom', 'Lead_qualificado_geral', { investimento: inv }, { eventID: eid + '-lq' });
-            fbq('trackCustom', 'Lead_qualificado_vsl',   { investimento: inv }, { eventID: eid + '-lq' });
+            fbq('trackCustom', 'Lead_qualificado_geral', { investimento: inv }, { eventID: eid + '-lqg' });
+            fbq('trackCustom', 'Lead_qualificado_vsl',   { investimento: inv }, { eventID: eid + '-lqv' });
           }
         } catch (e) {}
         concluir(token, qual, eid);
@@ -1122,7 +1133,9 @@ body.com-barra{padding-bottom:88px}
           if (r && r.ok) {
             try { sessionStorage.setItem(CONFIG.CHAVE, JSON.stringify(Object.assign({}, JSON.parse(sessionStorage.getItem(CONFIG.CHAVE) || '{}'), { agendou: true }))); } catch (e) {}
             push({ event: 'reuniao_agendada_vsl', inicio: r.inicio, event_id: eidSalvo() });
-            try { fbq('track', 'Schedule', { content_name: 'Consultoria VSL Mentores' }, { eventID: 'sched_' + eidSalvo() }); } catch (e) {}
+            // 10/12: só dispara quando o CRM mandou o Schedule (agendamento novo) e com o MESMO id;
+            // remarcação/lead repetido vem sem meta_event_id e não conta de novo.
+            try { if (r && r.meta_event_id) fbq('track', 'Schedule', { content_name: 'Consultoria VSL Mentores' }, { eventID: r.meta_event_id }); } catch (e) {}
             irParaObrigado(true, eidSalvo());   // sem tela intermediária: a confirmação está na página de obrigado
             return;
           }
