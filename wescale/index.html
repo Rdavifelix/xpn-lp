@@ -1,33 +1,33 @@
 <!DOCTYPE html>
 <!--
-  WESCALE · PÁGINA DE APLICAÇÃO — FUNIL DE WEBINAR FEITO PARA VOCÊ (/wescale/)
+  WESCALE · APPLICATION PAGE — DONE-FOR-YOU WEBINAR FUNNEL (/wescale/)
 
-  RASCUNHO COM ESPAÇOS PARA PREENCHER.
-  Tudo que está marcado com  class="ph"  (aparece com fundo amarelo tracejado
-  na tela) precisa ser trocado pelo dado real da WeScale. Ao trocar o texto,
-  remova também o <span class="ph">…</span> em volta.
-  Enquanto houver algum .ph na página, aparece um contador no canto da tela.
+  DRAFT WITH BLANKS TO FILL IN.
+  Everything marked with  class="ph"  (yellow dashed highlight on screen)
+  must be replaced with WeScale's real data. When you replace the text,
+  also remove the surrounding <span class="ph">…</span>.
+  While any .ph is left on the page, a counter shows in the corner.
 
-  O que configurar no código (procure por "PREENCHER" neste arquivo):
-    1. Pixel do Meta e Google Tag Manager (bloco comentado no <head>)
-    2. CONFIG.WEBHOOK_URL: para onde o formulário envia os leads (GHL, RD,
-       n8n, Make, Zapier...). Vazio = o formulário não envia e avisa na tela.
-    3. CONFIG.OBRIGADO_URL: página para onde a pessoa vai depois de aplicar.
-    4. CONFIG.WHATSAPP: número usado como alternativa se o envio falhar.
-    5. Cores da marca nas variáveis do :root.
+  What to configure in the code (search for "FILL IN" in this file):
+    1. Meta Pixel and Google Tag Manager (commented block in <head>)
+    2. CONFIG.WEBHOOK_URL: where the form sends leads (GHL, HubSpot, n8n,
+       Make, Zapier...). Empty = the form doesn't send and says so on screen.
+    3. CONFIG.THANK_YOU_URL: page the visitor goes to after applying.
+    4. CONFIG.WHATSAPP: number offered as a fallback if sending fails.
+    5. Brand colors in the :root variables.
 -->
-<html lang="pt-BR">
+<html lang="en">
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
 <meta name="robots" content="noindex, nofollow" />
-<title>WeScale — Seu funil de webinar pronto</title>
-<meta name="description" content="A WeScale constrói e roda o seu funil de webinar. Você só apresenta e fecha. Aplique." />
+<title>WeScale — Your done-for-you webinar funnel</title>
+<meta name="description" content="WeScale builds and runs your webinar funnel. You just present and close. Apply now." />
 <meta property="og:type" content="website" />
-<meta property="og:title" content="WeScale — Seu funil de webinar pronto" />
-<meta property="og:description" content="Para quem já vende uma oferta high ticket. Aplique para trabalhar com a WeScale." />
+<meta property="og:title" content="WeScale — Your done-for-you webinar funnel" />
+<meta property="og:description" content="For owners who already sell a high-ticket offer. Apply to work with WeScale." />
 
-<!-- PREENCHER: Google Tag Manager — descomente e troque GTM-XXXXXXX
+<!-- FILL IN: Google Tag Manager — uncomment and replace GTM-XXXXXXX
 <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
 new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
 j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
@@ -35,7 +35,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 })(window,document,'script','dataLayer','GTM-XXXXXXX');</script>
 -->
 
-<!-- PREENCHER: Meta Pixel — descomente e troque 000000000000000
+<!-- FILL IN: Meta Pixel — uncomment and replace 000000000000000
 <script>
 !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
 n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
@@ -53,7 +53,7 @@ fbq('track','PageView');
 
 <style>
 :root{
-  /* PREENCHER: cores da marca WeScale */
+  /* FILL IN: WeScale brand colors */
   --brand:#5B5BF6;
   --brand-2:#4343DE;
   --accent:#22D3A6;
@@ -84,7 +84,7 @@ img{max-width:100%;display:block}
 a{color:inherit}
 h1,h2,h3{font-family:'Space Grotesk','Inter',sans-serif;letter-spacing:-.02em;text-wrap:balance}
 
-/* Espaço para preencher */
+/* Blank to fill in */
 .ph{background:rgba(255,214,10,.14);outline:1.5px dashed #FFD60A;outline-offset:2px;border-radius:4px;color:#FFE566;padding:0 4px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
 .ph-box{display:flex;align-items:center;justify-content:center;text-align:center;background:repeating-linear-gradient(45deg,rgba(255,214,10,.06) 0 12px,rgba(255,214,10,.1) 12px 24px);border:1.5px dashed #FFD60A;color:#FFE566;font-size:14px;font-weight:600;border-radius:var(--radius);padding:20px}
 .provas b.ph,.res .v.ph{display:inline-block;justify-self:center}
@@ -107,7 +107,7 @@ h1,h2,h3{font-family:'Space Grotesk','Inter',sans-serif;letter-spacing:-.02em;te
 .cta-row{display:flex;flex-direction:column;align-items:center;gap:10px;margin-top:40px}
 .cta-row small{font-size:14px;color:var(--ink-3)}
 
-/* Topo */
+/* Header */
 .top{display:flex;align-items:center;justify-content:space-between;padding:22px 0}
 .logo{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:24px;letter-spacing:-.02em;display:flex;align-items:center;gap:10px}
 .logo i{width:30px;height:30px;border-radius:8px;background:linear-gradient(135deg,var(--brand),var(--accent));display:inline-block}
@@ -128,14 +128,14 @@ h1,h2,h3{font-family:'Space Grotesk','Inter',sans-serif;letter-spacing:-.02em;te
 .provas b{display:block;font-family:'Space Grotesk',sans-serif;font-size:clamp(26px,3.4vw,38px);font-weight:700;letter-spacing:-.02em}
 .provas span{display:block;font-size:14px;color:var(--ink-3);margin-top:4px}
 
-/* Ganhos */
+/* Benefits */
 .ganhos{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
 .ganhos article{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:30px 28px;display:flex;flex-direction:column;gap:12px}
 .ganhos .ic{width:48px;height:48px;border-radius:12px;background:rgba(91,91,246,.14);color:#A5A5FF;display:flex;align-items:center;justify-content:center}
 .ganhos h3{margin:0;font-size:22px;font-weight:700}
 .ganhos p{margin:0;font-size:16px;color:var(--ink-2)}
 
-/* Caso */
+/* Case study */
 .caso{background:linear-gradient(160deg,rgba(91,91,246,.16),rgba(34,211,166,.05) 60%),var(--bg-2);border:1px solid var(--line);border-radius:20px;padding:clamp(28px,5vw,56px);display:grid;grid-template-columns:1fr 1.15fr;gap:40px;align-items:center}
 .caso h3{margin:10px 0 14px;font-size:clamp(24px,3vw,34px);line-height:1.18;font-weight:700}
 .caso p{margin:0 0 12px;color:var(--ink-2);font-size:16px}
@@ -149,7 +149,7 @@ h1,h2,h3{font-family:'Space Grotesk','Inter',sans-serif;letter-spacing:-.02em;te
 .funil div.hi b{color:var(--accent)}
 .aviso{margin-top:18px;font-size:12px;color:var(--ink-3)}
 
-/* Resultados */
+/* Results */
 .res{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
 .res article{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column}
 .res .print{aspect-ratio:4/3;border-radius:0;border-width:0 0 1.5px 0}
@@ -158,7 +158,7 @@ h1,h2,h3{font-family:'Space Grotesk','Inter',sans-serif;letter-spacing:-.02em;te
 .res .de{font-size:14px;color:var(--ink-2)}
 .res .tag{align-self:flex-start;margin-top:6px;font-size:12px;font-weight:700;color:var(--accent);background:rgba(34,211,166,.1);border:1px solid rgba(34,211,166,.3);border-radius:999px;padding:3px 10px}
 
-/* Para quem é */
+/* Who it is for */
 .fit{display:grid;grid-template-columns:1fr 1fr;gap:18px;max-width:940px;margin:0 auto}
 .fit > div{border-radius:var(--radius);padding:30px 28px;border:1px solid var(--line);background:var(--card)}
 .fit .sim{border-color:rgba(34,211,166,.3)}
@@ -169,7 +169,7 @@ h1,h2,h3{font-family:'Space Grotesk','Inter',sans-serif;letter-spacing:-.02em;te
 .fit .sim li::before{content:"✓";position:absolute;left:0;color:var(--ok);font-weight:800}
 .fit .nao li::before{content:"✕";position:absolute;left:0;color:var(--no);font-weight:800}
 
-/* Aplicação */
+/* Application */
 .apply{max-width:720px;margin:0 auto;scroll-margin-top:20px}
 .chips{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:6px}
 .chips span{font-size:13px;font-weight:600;border:1px solid var(--line);background:rgba(255,255,255,.03);border-radius:999px;padding:7px 14px;color:var(--ink-2)}
@@ -193,7 +193,7 @@ h1,h2,h3{font-family:'Space Grotesk','Inter',sans-serif;letter-spacing:-.02em;te
 .msg.ok{background:rgba(34,211,166,.12);border:1px solid rgba(34,211,166,.35)}
 .msg.erro{background:rgba(242,107,107,.1);border:1px solid rgba(242,107,107,.35)}
 
-/* Linha do tempo */
+/* Timeline */
 .linha{list-style:none;margin:0 auto;padding:0;max-width:820px;display:flex;flex-direction:column}
 .linha li{position:relative;display:grid;grid-template-columns:150px 1fr;gap:28px;padding:0 0 30px}
 .linha li::before{content:"";position:absolute;left:164px;top:8px;bottom:-4px;width:2px;background:var(--line)}
@@ -206,20 +206,20 @@ h1,h2,h3{font-family:'Space Grotesk','Inter',sans-serif;letter-spacing:-.02em;te
 .linha h3{margin:0 0 4px;font-size:19px;font-weight:700}
 .linha p{margin:0;color:var(--ink-2);font-size:15px}
 
-/* Quem está por trás */
+/* About */
 .quem{display:grid;grid-template-columns:.8fr 1.2fr;gap:44px;align-items:center}
 .quem .foto{aspect-ratio:4/5}
 .quem h2{margin:10px 0 16px;font-size:clamp(28px,3.6vw,40px);line-height:1.15}
 .quem p{margin:0 0 14px;color:var(--ink-2);font-size:17px}
 
-/* Rodapé */
+/* Footer */
 .legal{margin-top:96px;padding:36px 0 30px;border-top:1px solid var(--line);font-size:12px;color:var(--ink-3)}
 .legal p{margin:0 0 12px;max-width:900px}
 .legal b{color:var(--ink-2)}
 .foot{display:flex;flex-wrap:wrap;gap:8px 22px;padding-bottom:40px;font-size:12px;color:var(--ink-3)}
 .foot a{color:var(--ink-3)}
 
-/* Barra fixa */
+/* Sticky bar */
 .barra{position:fixed;left:0;right:0;bottom:0;z-index:60;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:rgba(7,8,12,.88);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-top:1px solid var(--line);transform:translateY(110%);transition:transform .28s ease}
 .barra.on{transform:none}
 .barra-in{max-width:1120px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:16px}
@@ -255,290 +255,290 @@ h1,h2,h3{font-family:'Space Grotesk','Inter',sans-serif;letter-spacing:-.02em;te
 
 <div class="wrap">
 
-  <!-- ============ TOPO ============ -->
+  <!-- ============ HEADER ============ -->
   <header class="top">
-    <!-- PREENCHER: troque por <img src="logo.svg" alt="WeScale" height="32"> -->
+    <!-- FILL IN: replace with <img src="logo.svg" alt="WeScale" height="32"> -->
     <div class="logo"><i aria-hidden="true"></i>WeScale</div>
-    <a class="mini" href="#aplicar">Aplicar</a>
+    <a class="mini" href="#apply">Apply</a>
   </header>
 
   <!-- ============ 1. HERO ============ -->
   <section class="hero">
-    <span class="pill"><b aria-hidden="true"></b>Para <span class="ph">[PREENCHER: público — ex.: mentores, consultores e agências high ticket]</span></span>
+    <span class="pill"><b aria-hidden="true"></b>For <span class="ph">[FILL IN: audience — e.g. high-ticket coaches, consultants and agencies]</span></span>
 
-    <h1>Seu funil de webinar <span class="grad">pronto em <span class="ph">[X]</span> dias</span>, gerando <span class="ph">[PREENCHER: promessa — ex.: +R$100 mil por mês]</span> com tráfego frio</h1>
+    <h1>A profitable webinar funnel <span class="grad">built in <span class="ph">[X]</span> days</span> that adds <span class="ph">[FILL IN: promise — e.g. $100K/month]</span> from cold traffic</h1>
 
-    <p class="hero-sub">Escale com <strong>menos calls de venda</strong>, <strong>clientes mais qualificados</strong> e só <strong><span class="ph">[X horas]</span> por semana</strong> do seu tempo. A WeScale constrói e roda tudo. Você só apresenta.</p>
+    <p class="hero-sub">Scale with <strong>fewer sales calls</strong>, <strong>higher-quality clients</strong> and only <strong><span class="ph">[X hours]</span> a week</strong> of your time. WeScale builds and runs everything. You just present.</p>
 
-    <div class="video ph-box">[PREENCHER: vídeo de apresentação — cole aqui o embed do YouTube, Vimeo ou VTurb]</div>
-    <p class="som">Ligue o som e assista até o final.</p>
+    <div class="video ph-box">[FILL IN: presentation video — paste the YouTube, Vimeo or Wistia embed here]</div>
+    <p class="som">Make sure your sound is on and watch until the end.</p>
 
     <div class="cta-row" style="margin-top:8px">
-      <a class="cta" href="#aplicar">Quero aplicar para trabalhar com a WeScale</a>
-      <small>As vagas são limitadas para manter a qualidade da entrega.</small>
+      <a class="cta" href="#apply">Apply to work with WeScale</a>
+      <small>Spots are limited so we can keep quality high.</small>
     </div>
 
     <div class="provas">
-      <div><b class="ph">[000+]</b><span>webinars rodados</span></div>
-      <div><b class="ph">[00+]</b><span>ofertas escaladas acima de <span class="ph">[R$ X/mês]</span></span></div>
-      <div><b class="ph">[00]</b><span>webinars de clientes por semana</span></div>
+      <div><b class="ph">[000+]</b><span>webinars run</span></div>
+      <div><b class="ph">[00+]</b><span>offers scaled past <span class="ph">[$X/month]</span></span></div>
+      <div><b class="ph">[00]</b><span>client webinars every week</span></div>
     </div>
   </section>
 
-  <!-- ============ 2. O QUE VOCÊ GANHA ============ -->
+  <!-- ============ 2. WHAT YOU GET ============ -->
   <section class="sec">
     <div class="sec-head">
-      <span class="eyebrow">O que você ganha</span>
-      <h2>Mais caixa. <span class="grad">Menos trabalho.</span></h2>
+      <span class="eyebrow">What you get</span>
+      <h2>More cash. <span class="grad">Less work.</span></h2>
     </div>
     <div class="ganhos">
       <article>
         <div class="ic" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
-        <h3>Menos calls de venda</h3>
-        <p>Uma apresentação vende para a sala inteira. Você para de repetir o mesmo pitch em dezenas de reuniões por semana.</p>
+        <h3>Fewer sales calls</h3>
+        <p>One presentation sells to the whole room. No more repeating the same pitch on dozens of calls every week.</p>
       </article>
       <article>
         <div class="ic" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></div>
-        <h3>Clientes mais qualificados</h3>
-        <p>Quem chega na reunião já assistiu à apresentação. Já entende a oferta e já sabe que é o perfil certo para ela.</p>
+        <h3>Higher-quality clients</h3>
+        <p>Prospects show up to the call having watched the presentation. They already get the offer and know they are a fit.</p>
       </article>
       <article>
         <div class="ic" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg></div>
-        <h3><span class="ph">[X horas]</span> por semana</h3>
-        <p>A WeScale constrói e opera o funil. Você só apresenta, ao vivo ou gravado, e conversa com quem já quer comprar.</p>
+        <h3><span class="ph">[X hours]</span> a week</h3>
+        <p>WeScale builds and runs the funnel. You just present, live or recorded, and talk to people who already want to buy.</p>
       </article>
     </div>
   </section>
 
-  <!-- ============ 3. ESTUDO DE CASO ============ -->
+  <!-- ============ 3. CASE STUDY ============ -->
   <section class="sec">
     <div class="caso">
       <div>
-        <span class="eyebrow">Estudo de caso · <span class="ph">[1 mês]</span></span>
-        <h3>Do tráfego frio ao caixa: <span class="ph">[PREENCHER: nome do cliente ou nicho]</span></h3>
-        <p><span class="ph">[PREENCHER: 2 ou 3 frases de contexto: o que o cliente vende, como estava antes e o que mudou com o funil de webinar.]</span></p>
-        <p class="aviso">Resultado individual de um cliente. Resultados variam e não são garantidos.</p>
+        <span class="eyebrow">Case study · <span class="ph">[1 month]</span></span>
+        <h3>From cold traffic to cash: <span class="ph">[FILL IN: client name or niche]</span></h3>
+        <p><span class="ph">[FILL IN: 2 or 3 sentences of context: what the client sells, where they were before and what changed with the webinar funnel.]</span></p>
+        <p class="aviso">Individual client result. Results vary and are not guaranteed.</p>
       </div>
-      <div class="funil" aria-label="Funil do estudo de caso">
-        <div><span>Inscritos</span><b class="ph">[0.000]</b></div>
-        <div><span>Presentes ao vivo</span><b class="ph">[0.000]</b></div>
-        <div><span>Calls agendadas</span><b class="ph">[000]</b></div>
-        <div class="hi"><span>Caixa coletado</span><b class="ph">[R$ 000.000]</b></div>
+      <div class="funil" aria-label="Case study funnel">
+        <div><span>Registrants</span><b class="ph">[0,000]</b></div>
+        <div><span>Live attendees</span><b class="ph">[0,000]</b></div>
+        <div><span>Booked calls</span><b class="ph">[000]</b></div>
+        <div class="hi"><span>Cash collected</span><b class="ph">[$000,000]</b></div>
       </div>
     </div>
   </section>
 
-  <!-- ============ 4. RESULTADOS ============ -->
+  <!-- ============ 4. RESULTS ============ -->
   <section class="sec">
     <div class="sec-head">
-      <span class="eyebrow">Resultados de clientes</span>
-      <h2>Números reais. <span class="grad">Dashboards reais.</span></h2>
-      <p>Prints das contas de anúncio e dos CRMs dos nossos clientes.</p>
+      <span class="eyebrow">Client results</span>
+      <h2>Real numbers. <span class="grad">Real dashboards.</span></h2>
+      <p>Screenshots from our clients' ad accounts and CRMs.</p>
     </div>
     <div class="res">
       <article>
-        <div class="print ph-box">[PREENCHER: print do resultado]</div>
-        <div class="body"><span class="v ph">[R$ 000 mil]</span><span class="de">com <span class="ph">[R$ 00 mil]</span> investidos · <span class="ph">[1 webinar]</span></span><span class="tag">ROAS <span class="ph">[0x]</span></span></div>
+        <div class="print ph-box">[FILL IN: result screenshot]</div>
+        <div class="body"><span class="v ph">[$000K]</span><span class="de">from <span class="ph">[$00K]</span> ad spend · <span class="ph">[1 webinar]</span></span><span class="tag">ROAS <span class="ph">[0x]</span></span></div>
       </article>
       <article>
-        <div class="print ph-box">[PREENCHER: print do resultado]</div>
-        <div class="body"><span class="v ph">[R$ 0,0 mi]</span><span class="de">em <span class="ph">[30 dias]</span> com <span class="ph">[R$ 000 mil]</span> investidos</span><span class="tag">ROAS <span class="ph">[0x]</span></span></div>
+        <div class="print ph-box">[FILL IN: result screenshot]</div>
+        <div class="body"><span class="v ph">[$0.0M]</span><span class="de">in <span class="ph">[30 days]</span> from <span class="ph">[$000K]</span> ad spend</span><span class="tag">ROAS <span class="ph">[0x]</span></span></div>
       </article>
       <article>
-        <div class="print ph-box">[PREENCHER: print do resultado]</div>
-        <div class="body"><span class="v ph">[R$ 000 mil]</span><span class="de">no mês com <span class="ph">[R$ 00 mil]</span> investidos</span><span class="tag">ROAS <span class="ph">[0x]</span></span></div>
+        <div class="print ph-box">[FILL IN: result screenshot]</div>
+        <div class="body"><span class="v ph">[$000K]</span><span class="de">in a month from <span class="ph">[$00K]</span> ad spend</span><span class="tag">ROAS <span class="ph">[0x]</span></span></div>
       </article>
       <article>
-        <div class="print ph-box">[PREENCHER: print do resultado]</div>
-        <div class="body"><span class="v ph">[R$ 000 mil]</span><span class="de">com <span class="ph">[R$ 00 mil]</span> investidos</span><span class="tag">ROAS <span class="ph">[0x]</span></span></div>
+        <div class="print ph-box">[FILL IN: result screenshot]</div>
+        <div class="body"><span class="v ph">[$000K]</span><span class="de">from <span class="ph">[$00K]</span> ad spend</span><span class="tag">ROAS <span class="ph">[0x]</span></span></div>
       </article>
       <article>
-        <div class="print ph-box">[PREENCHER: print do resultado]</div>
-        <div class="body"><span class="v ph">[R$ 00 mil]</span><span class="de">com orçamento pequeno: <span class="ph">[R$ 00 mil]</span></span><span class="tag">ROAS <span class="ph">[0x]</span></span></div>
+        <div class="print ph-box">[FILL IN: result screenshot]</div>
+        <div class="body"><span class="v ph">[$00K]</span><span class="de">on a small budget: <span class="ph">[$00K]</span></span><span class="tag">ROAS <span class="ph">[0x]</span></span></div>
       </article>
       <article>
-        <div class="print ph-box">[PREENCHER: print do resultado]</div>
-        <div class="body"><span class="v ph">[R$ 00 mil]</span><span class="de">em <span class="ph">[um único dia]</span></span><span class="tag ph">[contexto]</span></div>
+        <div class="print ph-box">[FILL IN: result screenshot]</div>
+        <div class="body"><span class="v ph">[$00K]</span><span class="de">in <span class="ph">[a single day]</span></span><span class="tag ph">[context]</span></div>
       </article>
     </div>
     <div class="cta-row">
-      <a class="cta" href="#aplicar">Quero escalar com a WeScale</a>
+      <a class="cta" href="#apply">Apply to scale with WeScale</a>
     </div>
   </section>
 
-  <!-- ============ 5. PARA QUEM É ============ -->
+  <!-- ============ 5. IS THIS A FIT ============ -->
   <section class="sec">
     <div class="sec-head">
-      <span class="eyebrow">Antes de aplicar</span>
-      <h2>Isso é para você?</h2>
+      <span class="eyebrow">Before you apply</span>
+      <h2>Is this a fit?</h2>
     </div>
     <div class="fit">
       <div class="sim">
-        <h3>É para você se…</h3>
+        <h3>This is for you if…</h3>
         <ul>
-          <li>Você é <span class="ph">[mentor, consultor ou dono de serviço high ticket]</span>.</li>
-          <li>Já tem uma oferta de <span class="ph">[ticket mínimo, ex.: R$ 3 mil+]</span> que as pessoas compram.</li>
-          <li>Quer escalar com tráfego frio sem fazer mais calls.</li>
-          <li>Pode apresentar <span class="ph">[X horas]</span> por semana.</li>
+          <li>You are a <span class="ph">[coach, consultant or done-for-you service owner]</span>.</li>
+          <li>You sell a <span class="ph">[minimum price, e.g. $3K+]</span> offer people already buy.</li>
+          <li>You want to scale on cold traffic without more sales calls.</li>
+          <li>You can present <span class="ph">[X hours]</span> a week.</li>
         </ul>
       </div>
       <div class="nao">
-        <h3>Não é para você se…</h3>
+        <h3>Not for you if…</h3>
         <ul>
-          <li>Ainda não tem uma oferta que vende.</li>
-          <li>Quer passar meses ajustando antes de lançar.</li>
-          <li>Não vai apresentar ao vivo nem gravar a apresentação.</li>
+          <li>You don't have an offer that already sells.</li>
+          <li>You want to tinker for months before launching.</li>
+          <li>You won't present live or record the presentation.</li>
         </ul>
       </div>
     </div>
   </section>
 
-  <!-- ============ 6. APLICAÇÃO ============ -->
-  <section class="sec apply" id="aplicar">
+  <!-- ============ 6. APPLICATION ============ -->
+  <section class="sec apply" id="apply">
     <div class="sec-head" style="margin-bottom:28px">
-      <span class="eyebrow">Aplicação</span>
-      <h2>Aplique para trabalhar com a WeScale</h2>
-      <p>Conte sobre a sua oferta. Se fizer sentido, o nosso time entra em contato para começar a construção.</p>
+      <span class="eyebrow">Application</span>
+      <h2>Apply to work with WeScale</h2>
+      <p>Tell us about your offer. If it's a fit, our team will reach out to start your build.</p>
       <div class="chips">
-        <span>Funil pronto em <span class="ph">[X]</span> dias</span>
-        <span>Ao vivo ou automatizado</span>
-        <span><span class="ph">[X horas]</span> por semana de você</span>
+        <span>Funnel built in <span class="ph">[X]</span> days</span>
+        <span>Live or automated</span>
+        <span><span class="ph">[X hours]</span> a week from you</span>
       </div>
     </div>
 
     <form class="form" id="form" novalidate>
       <div class="f">
-        <label for="nome">Nome completo <i>*</i></label>
+        <label for="nome">Full name <i>*</i></label>
         <input id="nome" name="nome" autocomplete="name" required>
-        <span class="err">Digite seu nome.</span>
+        <span class="err">Enter your name.</span>
       </div>
       <div class="f">
-        <label for="email">E-mail <i>*</i></label>
+        <label for="email">Email <i>*</i></label>
         <input id="email" name="email" type="email" autocomplete="email" required>
-        <span class="err">Digite um e-mail válido.</span>
+        <span class="err">Enter a valid email.</span>
       </div>
       <div class="f">
-        <label for="whatsapp">WhatsApp com DDD <i>*</i></label>
-        <input id="whatsapp" name="whatsapp" type="tel" inputmode="tel" autocomplete="tel" placeholder="(11) 99999-9999" required>
-        <span class="err">Digite um WhatsApp válido.</span>
+        <label for="phone">Phone <i>*</i></label>
+        <input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+1 (555) 123-4567" required>
+        <span class="err">Enter a valid phone number.</span>
       </div>
       <div class="f">
-        <label for="instagram">Instagram ou site</label>
-        <input id="instagram" name="instagram" placeholder="@seuperfil">
+        <label for="instagram">Instagram or website</label>
+        <input id="instagram" name="instagram" placeholder="@yourhandle">
       </div>
       <div class="f">
-        <label for="oferta_tipo">O que você vende? <i>*</i></label>
+        <label for="oferta_tipo">What do you sell? <i>*</i></label>
         <select id="oferta_tipo" name="oferta_tipo" required>
-          <option value="">Selecione</option>
-          <option>Mentoria</option>
-          <option>Consultoria</option>
-          <option>Serviço feito para o cliente (agência, DFY)</option>
-          <option>Curso ou infoproduto</option>
-          <option>Ainda não tenho uma oferta que vende</option>
+          <option value="">Select</option>
+          <option>Coaching</option>
+          <option>Consulting</option>
+          <option>Done-for-you service (agency, DFY)</option>
+          <option>Course or info product</option>
+          <option>I don't have an offer that sells yet</option>
         </select>
-        <span class="err">Escolha uma opção.</span>
+        <span class="err">Choose an option.</span>
       </div>
       <div class="f">
-        <label for="ticket">Ticket da oferta principal <i>*</i></label>
+        <label for="ticket">Price of your main offer <i>*</i></label>
         <select id="ticket" name="ticket" required>
-          <option value="">Selecione</option>
-          <!-- PREENCHER: ajuste as faixas ao perfil da WeScale -->
-          <option>Até R$ 2.000</option>
-          <option>R$ 2.000 a R$ 5.000</option>
-          <option>R$ 5.000 a R$ 15.000</option>
-          <option>Acima de R$ 15.000</option>
+          <option value="">Select</option>
+          <!-- FILL IN: adjust the ranges to WeScale's ideal client -->
+          <option>Under $1,000</option>
+          <option>$1,000 to $3,000</option>
+          <option>$3,000 to $10,000</option>
+          <option>Over $10,000</option>
         </select>
-        <span class="err">Escolha uma opção.</span>
+        <span class="err">Choose an option.</span>
       </div>
       <div class="f">
-        <label for="faturamento">Faturamento mensal hoje <i>*</i></label>
+        <label for="faturamento">Current monthly revenue <i>*</i></label>
         <select id="faturamento" name="faturamento" required>
-          <option value="">Selecione</option>
-          <!-- PREENCHER: ajuste as faixas ao perfil da WeScale -->
-          <option>Até R$ 20 mil</option>
-          <option>R$ 20 mil a R$ 50 mil</option>
-          <option>R$ 50 mil a R$ 100 mil</option>
-          <option>R$ 100 mil a R$ 300 mil</option>
-          <option>Acima de R$ 300 mil</option>
+          <option value="">Select</option>
+          <!-- FILL IN: adjust the ranges to WeScale's ideal client -->
+          <option>Under $10K</option>
+          <option>$10K to $30K</option>
+          <option>$30K to $100K</option>
+          <option>$100K to $300K</option>
+          <option>Over $300K</option>
         </select>
-        <span class="err">Escolha uma opção.</span>
+        <span class="err">Choose an option.</span>
       </div>
       <div class="f">
-        <label for="investimento">Quanto pode investir em anúncios por mês? <i>*</i></label>
+        <label for="investimento">Monthly ad budget available <i>*</i></label>
         <select id="investimento" name="investimento" required>
-          <option value="">Selecione</option>
-          <option>Até R$ 5 mil</option>
-          <option>R$ 5 mil a R$ 15 mil</option>
-          <option>R$ 15 mil a R$ 50 mil</option>
-          <option>Acima de R$ 50 mil</option>
+          <option value="">Select</option>
+          <option>Under $3K</option>
+          <option>$3K to $10K</option>
+          <option>$10K to $30K</option>
+          <option>Over $30K</option>
         </select>
-        <span class="err">Escolha uma opção.</span>
+        <span class="err">Choose an option.</span>
       </div>
       <div class="f full">
-        <label for="oferta">Conte sobre a sua oferta <i>*</i></label>
-        <textarea id="oferta" name="oferta" placeholder="O que você vende, para quem, por quanto e como vende hoje." required></textarea>
-        <span class="err">Conte um pouco sobre a sua oferta.</span>
+        <label for="oferta">Tell us about your offer <i>*</i></label>
+        <textarea id="oferta" name="oferta" placeholder="What you sell, who it's for, the price and how you sell it today." required></textarea>
+        <span class="err">Tell us a bit about your offer.</span>
       </div>
 
       <div class="msg" id="msg" role="status" aria-live="polite"></div>
-      <button class="cta" type="submit" id="enviar">Enviar aplicação</button>
-      <p class="legal-mini">Seus dados ficam com a WeScale e não são compartilhados. <a href="#" class="ph">[link da Política de Privacidade]</a></p>
+      <button class="cta" type="submit" id="enviar">Submit application</button>
+      <p class="legal-mini">Your information stays with WeScale and is never shared. <a href="#" class="ph">[Privacy Policy link]</a></p>
     </form>
   </section>
 
-  <!-- ============ 7. DEPOIS DA APLICAÇÃO ============ -->
+  <!-- ============ 7. AFTER YOU APPLY ============ -->
   <section class="sec">
     <div class="sec-head">
-      <span class="eyebrow">Depois que você aplica</span>
-      <h2>Do kickoff ao ar <span class="grad">em dias, não meses</span></h2>
-      <p><span class="ph">[PREENCHER: confirme os prazos e as entregas reais da WeScale em cada etapa]</span></p>
+      <span class="eyebrow">After you apply</span>
+      <h2>Kickoff to live <span class="grad">in days, not months</span></h2>
+      <p><span class="ph">[FILL IN: confirm WeScale's real timelines and deliverables for each step]</span></p>
     </div>
     <ol class="linha">
-      <li><span class="q ph">[48 horas]</span><div class="t"><h3>Primeiros anúncios escritos</h3><p><span class="ph">[00]</span> anúncios prontos para rodar.</p></div></li>
-      <li><span class="q ph">[48 horas]</span><div class="t"><h3>Funil e tecnologia montados</h3><p>Página de inscrição, página de obrigado, integrações e rastreamento.</p></div></li>
-      <li><span class="q ph">[48 horas]</span><div class="t"><h3>Sequências de e-mail e WhatsApp</h3><p>Lembretes para a pessoa aparecer no webinar e follow-up depois dele.</p></div></li>
-      <li><span class="q ph">[48 horas]</span><div class="t"><h3>Oferta principal e oferta VIP</h3><p>A oferta que vai ser apresentada no webinar, estruturada para converter.</p></div></li>
-      <li><span class="q ph">[Dia 5]</span><div class="t"><h3>Slides prontos</h3><p>A apresentação inteira, feita sob medida para a sua oferta.</p></div></li>
-      <li><span class="q ph">[Dia 7]</span><div class="t"><h3>Anúncios do webinar no ar</h3><p>As campanhas começam a encher a sala.</p></div></li>
-      <li><span class="q ph">[Dia 12]</span><div class="t"><h3>Primeiro webinar</h3><p>Ao vivo ou automatizado, como preferir.</p></div></li>
-      <li class="fim"><span class="q ph">[Até 30 dias]</span><div class="t"><h3>Retorno sobre o investimento, depois escala</h3><p>Com os números na mão, a gente aumenta o investimento no que funciona.</p></div></li>
+      <li><span class="q ph">[48 hours]</span><div class="t"><h3>First ads written</h3><p><span class="ph">[00]</span> ads ready to run.</p></div></li>
+      <li><span class="q ph">[48 hours]</span><div class="t"><h3>Funnel and tech built</h3><p>Registration page, thank-you page, integrations and tracking.</p></div></li>
+      <li><span class="q ph">[48 hours]</span><div class="t"><h3>Email and SMS sequences</h3><p>Reminders that get people to show up, plus follow-up after the webinar.</p></div></li>
+      <li><span class="q ph">[48 hours]</span><div class="t"><h3>Main offer and VIP offer</h3><p>The offer presented on the webinar, structured to convert.</p></div></li>
+      <li><span class="q ph">[Day 5]</span><div class="t"><h3>Slides done</h3><p>The full presentation, built for your offer.</p></div></li>
+      <li><span class="q ph">[Day 7]</span><div class="t"><h3>Webinar ads launched</h3><p>Campaigns start filling the room.</p></div></li>
+      <li><span class="q ph">[Day 12]</span><div class="t"><h3>Go live</h3><p>Live or automated, your choice.</p></div></li>
+      <li class="fim"><span class="q ph">[30 days or less]</span><div class="t"><h3>ROI, then scale</h3><p>With the numbers in hand, we put more budget behind what works.</p></div></li>
     </ol>
     <div class="cta-row">
-      <a class="cta" href="#aplicar">Aplicar agora</a>
-      <small>As vagas são limitadas para manter a qualidade da entrega.</small>
+      <a class="cta" href="#apply">Apply now</a>
+      <small>Spots are limited so we can keep quality high.</small>
     </div>
   </section>
 
-  <!-- ============ 8. QUEM ESTÁ POR TRÁS ============ -->
+  <!-- ============ 8. ABOUT ============ -->
   <section class="sec">
     <div class="quem">
-      <div class="foto ph-box">[PREENCHER: foto do fundador ou do time]</div>
+      <div class="foto ph-box">[FILL IN: founder or team photo]</div>
       <div>
-        <span class="eyebrow">Quem está por trás</span>
-        <h2><span class="ph">[Nome do fundador]</span>, fundador da WeScale</h2>
-        <p><span class="ph">[PREENCHER: bio curta com as credenciais: há quanto tempo atua, quanto já vendeu ou gerou para clientes, quantos webinars já rodou.]</span></p>
-        <p><span class="ph">[PREENCHER: por que a WeScale existe / o que diferencia o trabalho de vocês.]</span></p>
+        <span class="eyebrow">Who's behind it</span>
+        <h2><span class="ph">[Founder name]</span>, founder of WeScale</h2>
+        <p><span class="ph">[FILL IN: short bio with credentials: years in the business, revenue generated for clients, number of webinars run.]</span></p>
+        <p><span class="ph">[FILL IN: why WeScale exists / what makes your work different.]</span></p>
       </div>
     </div>
   </section>
 
-  <!-- ============ RODAPÉ ============ -->
+  <!-- ============ FOOTER ============ -->
   <section class="legal">
-    <p><b>Aviso sobre resultados:</b> os resultados exibidos nesta página são de clientes reais e servem apenas como ilustração. São resultados individuais, variam e não são garantidos. O desempenho de cada empresa depende de oferta, mercado, investimento e execução.</p>
-    <p><b>Aviso geral:</b> o conteúdo desta página tem caráter educacional e não constitui aconselhamento financeiro, jurídico ou de investimento. Este site não é afiliado, endossado ou patrocinado pelo Facebook, Instagram ou Meta. Facebook e Instagram são marcas registradas da Meta Platforms, Inc.</p>
+    <p><b>Earnings disclaimer:</b> the results shown on this page come from real clients and are for illustration only. They are individual results, they vary and they are not guaranteed. Each business's performance depends on its offer, market, budget and execution.</p>
+    <p><b>General disclaimer:</b> the content on this page is for educational purposes only and is not financial, legal or investment advice. This site is not part of, affiliated with, endorsed or sponsored by Facebook, Instagram or Meta. Facebook and Instagram are trademarks of Meta Platforms, Inc.</p>
   </section>
   <footer class="foot">
-    <span>© <span id="ano">2026</span> WeScale · <span class="ph">[razão social e CNPJ]</span></span>
-    <a href="#" class="ph">[Política de Privacidade]</a>
-    <a href="#" class="ph">[Termos de Uso]</a>
+    <span>© <span id="ano">2026</span> WeScale · <span class="ph">[legal entity name]</span></span>
+    <a href="#" class="ph">[Privacy Policy]</a>
+    <a href="#" class="ph">[Terms of Service]</a>
   </footer>
 
 </div>
 
 <div class="barra" id="barra" aria-hidden="true">
   <div class="barra-in">
-    <p>Funil de webinar pronto em <span class="ph">[X]</span> dias. Vagas limitadas.</p>
-    <a class="cta" href="#aplicar">Aplicar agora</a>
+    <p>Webinar funnel built in <span class="ph">[X]</span> days. Limited spots.</p>
+    <a class="cta" href="#apply">Apply now</a>
   </div>
 </div>
 
@@ -547,25 +547,25 @@ h1,h2,h3{font-family:'Space Grotesk','Inter',sans-serif;letter-spacing:-.02em;te
 <script>
 (function () {
   var CONFIG = {
-    WEBHOOK_URL: '',          // PREENCHER: URL que recebe o POST (JSON) com a aplicação
-    OBRIGADO_URL: '',         // PREENCHER: ex.: '/wescale/obrigado/'  (vazio = mostra a mensagem na própria página)
-    WHATSAPP: '',             // PREENCHER: ex.: '5511999999999'  (alternativa se o envio falhar)
-    FORM_NAME: 'WeScale · Aplicação Webinar Pronto'
+    WEBHOOK_URL: '',          // FILL IN: URL that receives the application as a JSON POST
+    THANK_YOU_URL: '',        // FILL IN: e.g. '/wescale/thank-you/'  (empty = shows the message on this page)
+    WHATSAPP: '',             // FILL IN: e.g. '15551234567'  (fallback if sending fails)
+    FORM_NAME: 'WeScale · DFY Webinar Application'
   };
 
   document.getElementById('ano').textContent = new Date().getFullYear();
 
-  // ---------- Contador de espaços para preencher ----------
+  // ---------- Counter of blanks to fill in ----------
   var phs = document.querySelectorAll('.ph, .ph-box'), cont = document.getElementById('phCont'), iPh = 0;
   if (phs.length) {
     cont.hidden = false;
-    cont.textContent = phs.length + ' espaços para preencher →';
-    cont.title = 'Clique para ir ao próximo espaço para preencher';
+    cont.textContent = phs.length + ' blanks to fill in →';
+    cont.title = 'Click to jump to the next blank';
     cont.onclick = function () { phs[iPh % phs.length].scrollIntoView({ behavior: 'smooth', block: 'center' }); iPh++; };
   }
 
-  // ---------- Barra fixa: aparece depois do topo, some no formulário ----------
-  var barra = document.getElementById('barra'), hero = document.querySelector('.hero'), aplicar = document.getElementById('aplicar');
+  // ---------- Sticky bar: shows after the hero, hides at the form ----------
+  var barra = document.getElementById('barra'), hero = document.querySelector('.hero'), aplicar = document.getElementById('apply');
   var heroOn = true, formOn = false, enviada = false;
   function barraAtualiza() {
     var on = !heroOn && !formOn && !enviada;
@@ -576,23 +576,16 @@ h1,h2,h3{font-family:'Space Grotesk','Inter',sans-serif;letter-spacing:-.02em;te
     new IntersectionObserver(function (e) { formOn = e[0].isIntersecting; barraAtualiza(); }, { threshold: 0.05 }).observe(aplicar);
   }
 
-  // ---------- Formulário ----------
+  // ---------- Form ----------
   var form = document.getElementById('form'), msg = document.getElementById('msg'), btn = document.getElementById('enviar');
   var par = new URLSearchParams(location.search);
-  var tel = document.getElementById('whatsapp');
 
-  tel.addEventListener('input', function () {
-    var d = tel.value.replace(/\D/g, '').slice(0, 11);
-    if (d.length > 10) tel.value = '(' + d.slice(0, 2) + ') ' + d.slice(2, 7) + '-' + d.slice(7);
-    else if (d.length > 6) tel.value = '(' + d.slice(0, 2) + ') ' + d.slice(2, 6) + '-' + d.slice(6);
-    else if (d.length > 2) tel.value = '(' + d.slice(0, 2) + ') ' + d.slice(2);
-    else tel.value = d;
-  });
+
 
   function valido(el) {
     var v = (el.value || '').trim();
     if (el.id === 'email') return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v);
-    if (el.id === 'whatsapp') return v.replace(/\D/g, '').length >= 10;
+    if (el.id === 'phone') return v.replace(/\D/g, '').length >= 10;
     if (el.id === 'nome') return v.split(/\s+/).length >= 1 && v.length >= 3;
     return v.length > 0;
   }
@@ -614,7 +607,7 @@ h1,h2,h3{font-family:'Space Grotesk','Inter',sans-serif;letter-spacing:-.02em;te
 
     var dados = {};
     new FormData(form).forEach(function (v, k) { dados[k] = String(v).trim(); });
-    dados.whatsapp = '55' + dados.whatsapp.replace(/\D/g, '');
+    dados.phone = dados.phone.replace(/[^\d+]/g, '');
     ['utm_source','utm_medium','utm_campaign','utm_content','utm_term','fbclid','gclid'].forEach(function (k) { var v = par.get(k); if (v) dados[k] = v; });
     dados.form_name = CONFIG.FORM_NAME;
     dados.landing_page = location.href;
@@ -622,27 +615,27 @@ h1,h2,h3{font-family:'Space Grotesk','Inter',sans-serif;letter-spacing:-.02em;te
     dados.enviado_em = new Date().toISOString();
 
     if (!CONFIG.WEBHOOK_URL) {
-      mostra('erro', '<b>Formulário ainda não conectado.</b> Configure <code>CONFIG.WEBHOOK_URL</code> no código da página.');
-      console.log('Aplicação (não enviada, sem webhook):', dados);
+      mostra('erro', '<b>Form not connected yet.</b> Set <code>CONFIG.WEBHOOK_URL</code> in the page code.');
+      console.log('Application (not sent, no webhook):', dados);
       return;
     }
 
-    btn.disabled = true; btn.textContent = 'Enviando…';
+    btn.disabled = true; btn.textContent = 'Sending…';
     fetch(CONFIG.WEBHOOK_URL, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(dados) })
       .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); })
       .then(function () {
         enviada = true; barraAtualiza();
-        try { window.dataLayer = window.dataLayer || []; window.dataLayer.push({ event: 'aplicacao_enviada', faturamento: dados.faturamento, ticket: dados.ticket }); } catch (e) {}
+        try { window.dataLayer = window.dataLayer || []; window.dataLayer.push({ event: 'application_submitted', faturamento: dados.faturamento, ticket: dados.ticket }); } catch (e) {}
         try { if (window.fbq) fbq('track', 'Lead', { content_name: CONFIG.FORM_NAME }); } catch (e) {}
-        if (CONFIG.OBRIGADO_URL) { location.href = CONFIG.OBRIGADO_URL + location.search; return; }
+        if (CONFIG.THANK_YOU_URL) { location.href = CONFIG.THANK_YOU_URL + location.search; return; }
         form.querySelectorAll('.f').forEach(function (f) { f.style.display = 'none'; });
         btn.style.display = 'none';
-        mostra('ok', '<b>Aplicação recebida!</b> Se o seu perfil fizer sentido, o nosso time entra em contato pelo WhatsApp em breve.');
+        mostra('ok', '<b>Application received!</b> If it\'s a fit, our team will reach out shortly.');
       })
       .catch(function () {
-        btn.disabled = false; btn.textContent = 'Enviar aplicação';
-        var wa = CONFIG.WHATSAPP ? ' Ou <a href="https://wa.me/' + CONFIG.WHATSAPP + '" target="_blank" rel="noopener">fale com a gente no WhatsApp</a>.' : '';
-        mostra('erro', 'Não conseguimos enviar agora. Confira sua conexão e tente de novo.' + wa);
+        btn.disabled = false; btn.textContent = 'Submit application';
+        var wa = CONFIG.WHATSAPP ? ' Or <a href="https://wa.me/' + CONFIG.WHATSAPP + '" target="_blank" rel="noopener">message us on WhatsApp</a>.' : '';
+        mostra('erro', 'We couldn\'t send your application. Check your connection and try again.' + wa);
       });
   });
 })();
