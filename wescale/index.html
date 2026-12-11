@@ -1,0 +1,651 @@
+<!DOCTYPE html>
+<!--
+  WESCALE · PÁGINA DE APLICAÇÃO — FUNIL DE WEBINAR FEITO PARA VOCÊ (/wescale/)
+
+  RASCUNHO COM ESPAÇOS PARA PREENCHER.
+  Tudo que está marcado com  class="ph"  (aparece com fundo amarelo tracejado
+  na tela) precisa ser trocado pelo dado real da WeScale. Ao trocar o texto,
+  remova também o <span class="ph">…</span> em volta.
+  Enquanto houver algum .ph na página, aparece um contador no canto da tela.
+
+  O que configurar no código (procure por "PREENCHER" neste arquivo):
+    1. Pixel do Meta e Google Tag Manager (bloco comentado no <head>)
+    2. CONFIG.WEBHOOK_URL: para onde o formulário envia os leads (GHL, RD,
+       n8n, Make, Zapier...). Vazio = o formulário não envia e avisa na tela.
+    3. CONFIG.OBRIGADO_URL: página para onde a pessoa vai depois de aplicar.
+    4. CONFIG.WHATSAPP: número usado como alternativa se o envio falhar.
+    5. Cores da marca nas variáveis do :root.
+-->
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<meta name="robots" content="noindex, nofollow" />
+<title>WeScale — Seu funil de webinar pronto</title>
+<meta name="description" content="A WeScale constrói e roda o seu funil de webinar. Você só apresenta e fecha. Aplique." />
+<meta property="og:type" content="website" />
+<meta property="og:title" content="WeScale — Seu funil de webinar pronto" />
+<meta property="og:description" content="Para quem já vende uma oferta high ticket. Aplique para trabalhar com a WeScale." />
+
+<!-- PREENCHER: Google Tag Manager — descomente e troque GTM-XXXXXXX
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-XXXXXXX');</script>
+-->
+
+<!-- PREENCHER: Meta Pixel — descomente e troque 000000000000000
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
+document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init','000000000000000');
+fbq('track','PageView');
+</script>
+-->
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet" />
+
+<style>
+:root{
+  /* PREENCHER: cores da marca WeScale */
+  --brand:#5B5BF6;
+  --brand-2:#4343DE;
+  --accent:#22D3A6;
+  --bg:#07080C;
+  --bg-2:#0E1017;
+  --card:#12141C;
+  --line:rgba(255,255,255,.09);
+  --ink:#F4F5F8;
+  --ink-2:#B8BBC6;
+  --ink-3:#7D8190;
+  --ok:#22D3A6;
+  --no:#F26B6B;
+  --radius:14px;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{
+  background:
+    radial-gradient(900px 520px at 50% -10%, rgba(91,91,246,.28), transparent 65%),
+    radial-gradient(600px 400px at 90% 10%, rgba(34,211,166,.08), transparent 70%),
+    var(--bg);
+  color:var(--ink);font-family:'Inter',system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  line-height:1.55;-webkit-font-smoothing:antialiased
+}
+img{max-width:100%;display:block}
+a{color:inherit}
+h1,h2,h3{font-family:'Space Grotesk','Inter',sans-serif;letter-spacing:-.02em;text-wrap:balance}
+
+/* Espaço para preencher */
+.ph{background:rgba(255,214,10,.14);outline:1.5px dashed #FFD60A;outline-offset:2px;border-radius:4px;color:#FFE566;padding:0 4px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.ph-box{display:flex;align-items:center;justify-content:center;text-align:center;background:repeating-linear-gradient(45deg,rgba(255,214,10,.06) 0 12px,rgba(255,214,10,.1) 12px 24px);border:1.5px dashed #FFD60A;color:#FFE566;font-size:14px;font-weight:600;border-radius:var(--radius);padding:20px}
+.provas b.ph,.res .v.ph{display:inline-block;justify-self:center}
+.res .v.ph{align-self:flex-start}
+.linha .q.ph{align-self:start;justify-self:end;height:auto}
+.funil b.ph{display:inline-block}
+.ph-cont{position:fixed;left:16px;bottom:16px;z-index:80;background:#FFD60A;color:#111;font-size:13px;font-weight:700;border-radius:999px;padding:9px 14px;box-shadow:0 8px 24px rgba(0,0,0,.4);cursor:pointer;border:0;font-family:inherit}
+.ph-cont[hidden]{display:none}
+
+.wrap{width:100%;max-width:1120px;margin:0 auto;padding:0 20px}
+.eyebrow{display:inline-block;margin:0;font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+.sec{padding:88px 0 0}
+.sec-head{display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center;max-width:780px;margin:0 auto 40px}
+.sec-head h2{margin:0;font-size:clamp(28px,4vw,44px);line-height:1.15;font-weight:700}
+.sec-head p{margin:0;font-size:17px;color:var(--ink-2)}
+.grad{background:linear-gradient(90deg,var(--brand) 0%,var(--accent) 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+
+.cta{display:inline-flex;align-items:center;justify-content:center;gap:10px;background:linear-gradient(180deg,var(--brand) 0%,var(--brand-2) 100%);color:#fff;text-decoration:none;font-weight:700;font-size:18px;padding:18px 40px;border-radius:999px;border:0;cursor:pointer;box-shadow:0 0 0 1px rgba(255,255,255,.1) inset,0 14px 34px -10px rgba(91,91,246,.7);transition:transform .15s ease,box-shadow .15s ease;font-family:inherit}
+.cta:hover,.cta:focus-visible{transform:translateY(-2px);box-shadow:0 0 0 1px rgba(255,255,255,.16) inset,0 20px 40px -10px rgba(91,91,246,.85)}
+.cta-row{display:flex;flex-direction:column;align-items:center;gap:10px;margin-top:40px}
+.cta-row small{font-size:14px;color:var(--ink-3)}
+
+/* Topo */
+.top{display:flex;align-items:center;justify-content:space-between;padding:22px 0}
+.logo{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:24px;letter-spacing:-.02em;display:flex;align-items:center;gap:10px}
+.logo i{width:30px;height:30px;border-radius:8px;background:linear-gradient(135deg,var(--brand),var(--accent));display:inline-block}
+.top a.mini{font-size:14px;font-weight:600;color:var(--ink-2);text-decoration:none;border:1px solid var(--line);padding:9px 16px;border-radius:999px}
+.top a.mini:hover{color:var(--ink);border-color:rgba(255,255,255,.2)}
+
+/* Hero */
+.hero{text-align:center;padding:40px 0 0;display:flex;flex-direction:column;align-items:center;gap:22px}
+.pill{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:rgba(255,255,255,.03);border-radius:999px;padding:8px 16px;font-size:13px;font-weight:600;color:var(--ink-2)}
+.pill b{width:8px;height:8px;border-radius:50%;background:var(--accent);box-shadow:0 0 12px var(--accent)}
+.hero h1{margin:0;font-size:clamp(32px,5.4vw,62px);line-height:1.06;font-weight:700;max-width:980px}
+.hero-sub{margin:0;font-size:clamp(17px,2.1vw,21px);color:var(--ink-2);max-width:760px}
+.hero-sub strong{color:var(--ink)}
+.video{width:100%;max-width:880px;aspect-ratio:16/9;margin-top:10px}
+.som{margin:-6px 0 0;font-size:14px;color:var(--ink-3)}
+.provas{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;width:100%;max-width:880px;margin-top:34px}
+.provas div{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px 12px}
+.provas b{display:block;font-family:'Space Grotesk',sans-serif;font-size:clamp(26px,3.4vw,38px);font-weight:700;letter-spacing:-.02em}
+.provas span{display:block;font-size:14px;color:var(--ink-3);margin-top:4px}
+
+/* Ganhos */
+.ganhos{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.ganhos article{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:30px 28px;display:flex;flex-direction:column;gap:12px}
+.ganhos .ic{width:48px;height:48px;border-radius:12px;background:rgba(91,91,246,.14);color:#A5A5FF;display:flex;align-items:center;justify-content:center}
+.ganhos h3{margin:0;font-size:22px;font-weight:700}
+.ganhos p{margin:0;font-size:16px;color:var(--ink-2)}
+
+/* Caso */
+.caso{background:linear-gradient(160deg,rgba(91,91,246,.16),rgba(34,211,166,.05) 60%),var(--bg-2);border:1px solid var(--line);border-radius:20px;padding:clamp(28px,5vw,56px);display:grid;grid-template-columns:1fr 1.15fr;gap:40px;align-items:center}
+.caso h3{margin:10px 0 14px;font-size:clamp(24px,3vw,34px);line-height:1.18;font-weight:700}
+.caso p{margin:0 0 12px;color:var(--ink-2);font-size:16px}
+.funil{display:flex;flex-direction:column;gap:10px}
+.funil div{display:flex;align-items:baseline;justify-content:space-between;gap:16px;background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:12px;padding:16px 20px}
+.funil div:nth-child(2){margin:0 14px}
+.funil div:nth-child(3){margin:0 28px}
+.funil div.hi{margin:0 42px;background:rgba(34,211,166,.1);border-color:rgba(34,211,166,.35)}
+.funil span{font-size:14px;color:var(--ink-2)}
+.funil b{font-family:'Space Grotesk',sans-serif;font-size:clamp(22px,2.6vw,30px);font-weight:700}
+.funil div.hi b{color:var(--accent)}
+.aviso{margin-top:18px;font-size:12px;color:var(--ink-3)}
+
+/* Resultados */
+.res{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.res article{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column}
+.res .print{aspect-ratio:4/3;border-radius:0;border-width:0 0 1.5px 0}
+.res .body{padding:20px 22px 22px;display:flex;flex-direction:column;gap:6px}
+.res .v{font-family:'Space Grotesk',sans-serif;font-size:28px;font-weight:700;letter-spacing:-.02em}
+.res .de{font-size:14px;color:var(--ink-2)}
+.res .tag{align-self:flex-start;margin-top:6px;font-size:12px;font-weight:700;color:var(--accent);background:rgba(34,211,166,.1);border:1px solid rgba(34,211,166,.3);border-radius:999px;padding:3px 10px}
+
+/* Para quem é */
+.fit{display:grid;grid-template-columns:1fr 1fr;gap:18px;max-width:940px;margin:0 auto}
+.fit > div{border-radius:var(--radius);padding:30px 28px;border:1px solid var(--line);background:var(--card)}
+.fit .sim{border-color:rgba(34,211,166,.3)}
+.fit .nao{border-color:rgba(242,107,107,.28)}
+.fit h3{margin:0 0 16px;font-size:21px}
+.fit ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:12px}
+.fit li{position:relative;padding-left:30px;color:var(--ink-2);font-size:16px}
+.fit .sim li::before{content:"✓";position:absolute;left:0;color:var(--ok);font-weight:800}
+.fit .nao li::before{content:"✕";position:absolute;left:0;color:var(--no);font-weight:800}
+
+/* Aplicação */
+.apply{max-width:720px;margin:0 auto;scroll-margin-top:20px}
+.chips{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:6px}
+.chips span{font-size:13px;font-weight:600;border:1px solid var(--line);background:rgba(255,255,255,.03);border-radius:999px;padding:7px 14px;color:var(--ink-2)}
+.form{background:var(--card);border:1px solid rgba(91,91,246,.35);border-radius:20px;padding:clamp(22px,4vw,40px);box-shadow:0 30px 80px -30px rgba(91,91,246,.55);display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.f{display:flex;flex-direction:column;gap:8px}
+.f.full{grid-column:1/-1}
+.f label{font-size:14px;font-weight:600;color:var(--ink)}
+.f label i{color:var(--no);font-style:normal}
+.f input,.f select,.f textarea{width:100%;background:var(--bg-2);border:1px solid var(--line);border-radius:10px;color:var(--ink);font:inherit;font-size:16px;padding:14px 14px;outline:none;transition:border-color .15s ease,box-shadow .15s ease}
+.f textarea{min-height:110px;resize:vertical}
+.f select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%23B8BBC6' stroke-width='2.5'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;padding-right:40px}
+.f input:focus,.f select:focus,.f textarea:focus{border-color:var(--brand);box-shadow:0 0 0 3px rgba(91,91,246,.25)}
+.f .err{display:none;font-size:13px;color:var(--no)}
+.f.bad .err{display:block}
+.f.bad input,.f.bad select,.f.bad textarea{border-color:var(--no)}
+.form .cta{grid-column:1/-1;width:100%;margin-top:6px}
+.form .cta[disabled]{opacity:.6;cursor:wait;transform:none}
+.form .legal-mini{grid-column:1/-1;margin:0;font-size:12px;color:var(--ink-3);text-align:center}
+.msg{grid-column:1/-1;display:none;border-radius:10px;padding:14px 16px;font-size:15px}
+.msg.on{display:block}
+.msg.ok{background:rgba(34,211,166,.12);border:1px solid rgba(34,211,166,.35)}
+.msg.erro{background:rgba(242,107,107,.1);border:1px solid rgba(242,107,107,.35)}
+
+/* Linha do tempo */
+.linha{list-style:none;margin:0 auto;padding:0;max-width:820px;display:flex;flex-direction:column}
+.linha li{position:relative;display:grid;grid-template-columns:150px 1fr;gap:28px;padding:0 0 30px}
+.linha li::before{content:"";position:absolute;left:164px;top:8px;bottom:-4px;width:2px;background:var(--line)}
+.linha li:last-child::before{display:none}
+.linha li::after{content:"";position:absolute;left:158px;top:5px;width:14px;height:14px;border-radius:50%;background:var(--brand);box-shadow:0 0 0 5px rgba(91,91,246,.18)}
+.linha li.fim::after{background:var(--accent);box-shadow:0 0 0 5px rgba(34,211,166,.18)}
+.linha .q{text-align:right;font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:#A5A5FF;padding-top:2px}
+.linha li.fim .q{color:var(--accent)}
+.linha .t{padding-left:6px}
+.linha h3{margin:0 0 4px;font-size:19px;font-weight:700}
+.linha p{margin:0;color:var(--ink-2);font-size:15px}
+
+/* Quem está por trás */
+.quem{display:grid;grid-template-columns:.8fr 1.2fr;gap:44px;align-items:center}
+.quem .foto{aspect-ratio:4/5}
+.quem h2{margin:10px 0 16px;font-size:clamp(28px,3.6vw,40px);line-height:1.15}
+.quem p{margin:0 0 14px;color:var(--ink-2);font-size:17px}
+
+/* Rodapé */
+.legal{margin-top:96px;padding:36px 0 30px;border-top:1px solid var(--line);font-size:12px;color:var(--ink-3)}
+.legal p{margin:0 0 12px;max-width:900px}
+.legal b{color:var(--ink-2)}
+.foot{display:flex;flex-wrap:wrap;gap:8px 22px;padding-bottom:40px;font-size:12px;color:var(--ink-3)}
+.foot a{color:var(--ink-3)}
+
+/* Barra fixa */
+.barra{position:fixed;left:0;right:0;bottom:0;z-index:60;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:rgba(7,8,12,.88);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-top:1px solid var(--line);transform:translateY(110%);transition:transform .28s ease}
+.barra.on{transform:none}
+.barra-in{max-width:1120px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.barra p{margin:0;font-size:16px;font-weight:600}
+.barra .cta{padding:14px 30px;font-size:16px}
+@media (prefers-reduced-motion:reduce){.barra{transition:none}}
+
+@media (max-width:980px){
+  .ganhos,.res{grid-template-columns:1fr 1fr}
+  .caso,.quem{grid-template-columns:1fr}
+  .quem .foto{max-width:420px}
+}
+@media (max-width:640px){
+  .sec{padding-top:64px}
+  .hero{padding-top:20px;gap:18px}
+  .provas{grid-template-columns:1fr}
+  .ganhos,.res,.fit,.form{grid-template-columns:1fr}
+  .funil div:nth-child(n){margin:0}
+  .cta{width:100%;padding:17px 20px}
+  .linha li{grid-template-columns:1fr;gap:4px;padding-left:30px}
+  .linha li::before{left:6px}
+  .linha li::after{left:0}
+  .linha .q{text-align:left}
+  .linha .q.ph{justify-self:start}
+  .linha .t{padding-left:0}
+  .barra-in{flex-direction:column;gap:10px}
+  .barra p{font-size:14px;text-align:center}
+  .top a.mini{display:none}
+}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+
+  <!-- ============ TOPO ============ -->
+  <header class="top">
+    <!-- PREENCHER: troque por <img src="logo.svg" alt="WeScale" height="32"> -->
+    <div class="logo"><i aria-hidden="true"></i>WeScale</div>
+    <a class="mini" href="#aplicar">Aplicar</a>
+  </header>
+
+  <!-- ============ 1. HERO ============ -->
+  <section class="hero">
+    <span class="pill"><b aria-hidden="true"></b>Para <span class="ph">[PREENCHER: público — ex.: mentores, consultores e agências high ticket]</span></span>
+
+    <h1>Seu funil de webinar <span class="grad">pronto em <span class="ph">[X]</span> dias</span>, gerando <span class="ph">[PREENCHER: promessa — ex.: +R$100 mil por mês]</span> com tráfego frio</h1>
+
+    <p class="hero-sub">Escale com <strong>menos calls de venda</strong>, <strong>clientes mais qualificados</strong> e só <strong><span class="ph">[X horas]</span> por semana</strong> do seu tempo. A WeScale constrói e roda tudo. Você só apresenta.</p>
+
+    <div class="video ph-box">[PREENCHER: vídeo de apresentação — cole aqui o embed do YouTube, Vimeo ou VTurb]</div>
+    <p class="som">Ligue o som e assista até o final.</p>
+
+    <div class="cta-row" style="margin-top:8px">
+      <a class="cta" href="#aplicar">Quero aplicar para trabalhar com a WeScale</a>
+      <small>As vagas são limitadas para manter a qualidade da entrega.</small>
+    </div>
+
+    <div class="provas">
+      <div><b class="ph">[000+]</b><span>webinars rodados</span></div>
+      <div><b class="ph">[00+]</b><span>ofertas escaladas acima de <span class="ph">[R$ X/mês]</span></span></div>
+      <div><b class="ph">[00]</b><span>webinars de clientes por semana</span></div>
+    </div>
+  </section>
+
+  <!-- ============ 2. O QUE VOCÊ GANHA ============ -->
+  <section class="sec">
+    <div class="sec-head">
+      <span class="eyebrow">O que você ganha</span>
+      <h2>Mais caixa. <span class="grad">Menos trabalho.</span></h2>
+    </div>
+    <div class="ganhos">
+      <article>
+        <div class="ic" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
+        <h3>Menos calls de venda</h3>
+        <p>Uma apresentação vende para a sala inteira. Você para de repetir o mesmo pitch em dezenas de reuniões por semana.</p>
+      </article>
+      <article>
+        <div class="ic" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></div>
+        <h3>Clientes mais qualificados</h3>
+        <p>Quem chega na reunião já assistiu à apresentação. Já entende a oferta e já sabe que é o perfil certo para ela.</p>
+      </article>
+      <article>
+        <div class="ic" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg></div>
+        <h3><span class="ph">[X horas]</span> por semana</h3>
+        <p>A WeScale constrói e opera o funil. Você só apresenta, ao vivo ou gravado, e conversa com quem já quer comprar.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- ============ 3. ESTUDO DE CASO ============ -->
+  <section class="sec">
+    <div class="caso">
+      <div>
+        <span class="eyebrow">Estudo de caso · <span class="ph">[1 mês]</span></span>
+        <h3>Do tráfego frio ao caixa: <span class="ph">[PREENCHER: nome do cliente ou nicho]</span></h3>
+        <p><span class="ph">[PREENCHER: 2 ou 3 frases de contexto: o que o cliente vende, como estava antes e o que mudou com o funil de webinar.]</span></p>
+        <p class="aviso">Resultado individual de um cliente. Resultados variam e não são garantidos.</p>
+      </div>
+      <div class="funil" aria-label="Funil do estudo de caso">
+        <div><span>Inscritos</span><b class="ph">[0.000]</b></div>
+        <div><span>Presentes ao vivo</span><b class="ph">[0.000]</b></div>
+        <div><span>Calls agendadas</span><b class="ph">[000]</b></div>
+        <div class="hi"><span>Caixa coletado</span><b class="ph">[R$ 000.000]</b></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 4. RESULTADOS ============ -->
+  <section class="sec">
+    <div class="sec-head">
+      <span class="eyebrow">Resultados de clientes</span>
+      <h2>Números reais. <span class="grad">Dashboards reais.</span></h2>
+      <p>Prints das contas de anúncio e dos CRMs dos nossos clientes.</p>
+    </div>
+    <div class="res">
+      <article>
+        <div class="print ph-box">[PREENCHER: print do resultado]</div>
+        <div class="body"><span class="v ph">[R$ 000 mil]</span><span class="de">com <span class="ph">[R$ 00 mil]</span> investidos · <span class="ph">[1 webinar]</span></span><span class="tag">ROAS <span class="ph">[0x]</span></span></div>
+      </article>
+      <article>
+        <div class="print ph-box">[PREENCHER: print do resultado]</div>
+        <div class="body"><span class="v ph">[R$ 0,0 mi]</span><span class="de">em <span class="ph">[30 dias]</span> com <span class="ph">[R$ 000 mil]</span> investidos</span><span class="tag">ROAS <span class="ph">[0x]</span></span></div>
+      </article>
+      <article>
+        <div class="print ph-box">[PREENCHER: print do resultado]</div>
+        <div class="body"><span class="v ph">[R$ 000 mil]</span><span class="de">no mês com <span class="ph">[R$ 00 mil]</span> investidos</span><span class="tag">ROAS <span class="ph">[0x]</span></span></div>
+      </article>
+      <article>
+        <div class="print ph-box">[PREENCHER: print do resultado]</div>
+        <div class="body"><span class="v ph">[R$ 000 mil]</span><span class="de">com <span class="ph">[R$ 00 mil]</span> investidos</span><span class="tag">ROAS <span class="ph">[0x]</span></span></div>
+      </article>
+      <article>
+        <div class="print ph-box">[PREENCHER: print do resultado]</div>
+        <div class="body"><span class="v ph">[R$ 00 mil]</span><span class="de">com orçamento pequeno: <span class="ph">[R$ 00 mil]</span></span><span class="tag">ROAS <span class="ph">[0x]</span></span></div>
+      </article>
+      <article>
+        <div class="print ph-box">[PREENCHER: print do resultado]</div>
+        <div class="body"><span class="v ph">[R$ 00 mil]</span><span class="de">em <span class="ph">[um único dia]</span></span><span class="tag ph">[contexto]</span></div>
+      </article>
+    </div>
+    <div class="cta-row">
+      <a class="cta" href="#aplicar">Quero escalar com a WeScale</a>
+    </div>
+  </section>
+
+  <!-- ============ 5. PARA QUEM É ============ -->
+  <section class="sec">
+    <div class="sec-head">
+      <span class="eyebrow">Antes de aplicar</span>
+      <h2>Isso é para você?</h2>
+    </div>
+    <div class="fit">
+      <div class="sim">
+        <h3>É para você se…</h3>
+        <ul>
+          <li>Você é <span class="ph">[mentor, consultor ou dono de serviço high ticket]</span>.</li>
+          <li>Já tem uma oferta de <span class="ph">[ticket mínimo, ex.: R$ 3 mil+]</span> que as pessoas compram.</li>
+          <li>Quer escalar com tráfego frio sem fazer mais calls.</li>
+          <li>Pode apresentar <span class="ph">[X horas]</span> por semana.</li>
+        </ul>
+      </div>
+      <div class="nao">
+        <h3>Não é para você se…</h3>
+        <ul>
+          <li>Ainda não tem uma oferta que vende.</li>
+          <li>Quer passar meses ajustando antes de lançar.</li>
+          <li>Não vai apresentar ao vivo nem gravar a apresentação.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 6. APLICAÇÃO ============ -->
+  <section class="sec apply" id="aplicar">
+    <div class="sec-head" style="margin-bottom:28px">
+      <span class="eyebrow">Aplicação</span>
+      <h2>Aplique para trabalhar com a WeScale</h2>
+      <p>Conte sobre a sua oferta. Se fizer sentido, o nosso time entra em contato para começar a construção.</p>
+      <div class="chips">
+        <span>Funil pronto em <span class="ph">[X]</span> dias</span>
+        <span>Ao vivo ou automatizado</span>
+        <span><span class="ph">[X horas]</span> por semana de você</span>
+      </div>
+    </div>
+
+    <form class="form" id="form" novalidate>
+      <div class="f">
+        <label for="nome">Nome completo <i>*</i></label>
+        <input id="nome" name="nome" autocomplete="name" required>
+        <span class="err">Digite seu nome.</span>
+      </div>
+      <div class="f">
+        <label for="email">E-mail <i>*</i></label>
+        <input id="email" name="email" type="email" autocomplete="email" required>
+        <span class="err">Digite um e-mail válido.</span>
+      </div>
+      <div class="f">
+        <label for="whatsapp">WhatsApp com DDD <i>*</i></label>
+        <input id="whatsapp" name="whatsapp" type="tel" inputmode="tel" autocomplete="tel" placeholder="(11) 99999-9999" required>
+        <span class="err">Digite um WhatsApp válido.</span>
+      </div>
+      <div class="f">
+        <label for="instagram">Instagram ou site</label>
+        <input id="instagram" name="instagram" placeholder="@seuperfil">
+      </div>
+      <div class="f">
+        <label for="oferta_tipo">O que você vende? <i>*</i></label>
+        <select id="oferta_tipo" name="oferta_tipo" required>
+          <option value="">Selecione</option>
+          <option>Mentoria</option>
+          <option>Consultoria</option>
+          <option>Serviço feito para o cliente (agência, DFY)</option>
+          <option>Curso ou infoproduto</option>
+          <option>Ainda não tenho uma oferta que vende</option>
+        </select>
+        <span class="err">Escolha uma opção.</span>
+      </div>
+      <div class="f">
+        <label for="ticket">Ticket da oferta principal <i>*</i></label>
+        <select id="ticket" name="ticket" required>
+          <option value="">Selecione</option>
+          <!-- PREENCHER: ajuste as faixas ao perfil da WeScale -->
+          <option>Até R$ 2.000</option>
+          <option>R$ 2.000 a R$ 5.000</option>
+          <option>R$ 5.000 a R$ 15.000</option>
+          <option>Acima de R$ 15.000</option>
+        </select>
+        <span class="err">Escolha uma opção.</span>
+      </div>
+      <div class="f">
+        <label for="faturamento">Faturamento mensal hoje <i>*</i></label>
+        <select id="faturamento" name="faturamento" required>
+          <option value="">Selecione</option>
+          <!-- PREENCHER: ajuste as faixas ao perfil da WeScale -->
+          <option>Até R$ 20 mil</option>
+          <option>R$ 20 mil a R$ 50 mil</option>
+          <option>R$ 50 mil a R$ 100 mil</option>
+          <option>R$ 100 mil a R$ 300 mil</option>
+          <option>Acima de R$ 300 mil</option>
+        </select>
+        <span class="err">Escolha uma opção.</span>
+      </div>
+      <div class="f">
+        <label for="investimento">Quanto pode investir em anúncios por mês? <i>*</i></label>
+        <select id="investimento" name="investimento" required>
+          <option value="">Selecione</option>
+          <option>Até R$ 5 mil</option>
+          <option>R$ 5 mil a R$ 15 mil</option>
+          <option>R$ 15 mil a R$ 50 mil</option>
+          <option>Acima de R$ 50 mil</option>
+        </select>
+        <span class="err">Escolha uma opção.</span>
+      </div>
+      <div class="f full">
+        <label for="oferta">Conte sobre a sua oferta <i>*</i></label>
+        <textarea id="oferta" name="oferta" placeholder="O que você vende, para quem, por quanto e como vende hoje." required></textarea>
+        <span class="err">Conte um pouco sobre a sua oferta.</span>
+      </div>
+
+      <div class="msg" id="msg" role="status" aria-live="polite"></div>
+      <button class="cta" type="submit" id="enviar">Enviar aplicação</button>
+      <p class="legal-mini">Seus dados ficam com a WeScale e não são compartilhados. <a href="#" class="ph">[link da Política de Privacidade]</a></p>
+    </form>
+  </section>
+
+  <!-- ============ 7. DEPOIS DA APLICAÇÃO ============ -->
+  <section class="sec">
+    <div class="sec-head">
+      <span class="eyebrow">Depois que você aplica</span>
+      <h2>Do kickoff ao ar <span class="grad">em dias, não meses</span></h2>
+      <p><span class="ph">[PREENCHER: confirme os prazos e as entregas reais da WeScale em cada etapa]</span></p>
+    </div>
+    <ol class="linha">
+      <li><span class="q ph">[48 horas]</span><div class="t"><h3>Primeiros anúncios escritos</h3><p><span class="ph">[00]</span> anúncios prontos para rodar.</p></div></li>
+      <li><span class="q ph">[48 horas]</span><div class="t"><h3>Funil e tecnologia montados</h3><p>Página de inscrição, página de obrigado, integrações e rastreamento.</p></div></li>
+      <li><span class="q ph">[48 horas]</span><div class="t"><h3>Sequências de e-mail e WhatsApp</h3><p>Lembretes para a pessoa aparecer no webinar e follow-up depois dele.</p></div></li>
+      <li><span class="q ph">[48 horas]</span><div class="t"><h3>Oferta principal e oferta VIP</h3><p>A oferta que vai ser apresentada no webinar, estruturada para converter.</p></div></li>
+      <li><span class="q ph">[Dia 5]</span><div class="t"><h3>Slides prontos</h3><p>A apresentação inteira, feita sob medida para a sua oferta.</p></div></li>
+      <li><span class="q ph">[Dia 7]</span><div class="t"><h3>Anúncios do webinar no ar</h3><p>As campanhas começam a encher a sala.</p></div></li>
+      <li><span class="q ph">[Dia 12]</span><div class="t"><h3>Primeiro webinar</h3><p>Ao vivo ou automatizado, como preferir.</p></div></li>
+      <li class="fim"><span class="q ph">[Até 30 dias]</span><div class="t"><h3>Retorno sobre o investimento, depois escala</h3><p>Com os números na mão, a gente aumenta o investimento no que funciona.</p></div></li>
+    </ol>
+    <div class="cta-row">
+      <a class="cta" href="#aplicar">Aplicar agora</a>
+      <small>As vagas são limitadas para manter a qualidade da entrega.</small>
+    </div>
+  </section>
+
+  <!-- ============ 8. QUEM ESTÁ POR TRÁS ============ -->
+  <section class="sec">
+    <div class="quem">
+      <div class="foto ph-box">[PREENCHER: foto do fundador ou do time]</div>
+      <div>
+        <span class="eyebrow">Quem está por trás</span>
+        <h2><span class="ph">[Nome do fundador]</span>, fundador da WeScale</h2>
+        <p><span class="ph">[PREENCHER: bio curta com as credenciais: há quanto tempo atua, quanto já vendeu ou gerou para clientes, quantos webinars já rodou.]</span></p>
+        <p><span class="ph">[PREENCHER: por que a WeScale existe / o que diferencia o trabalho de vocês.]</span></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ RODAPÉ ============ -->
+  <section class="legal">
+    <p><b>Aviso sobre resultados:</b> os resultados exibidos nesta página são de clientes reais e servem apenas como ilustração. São resultados individuais, variam e não são garantidos. O desempenho de cada empresa depende de oferta, mercado, investimento e execução.</p>
+    <p><b>Aviso geral:</b> o conteúdo desta página tem caráter educacional e não constitui aconselhamento financeiro, jurídico ou de investimento. Este site não é afiliado, endossado ou patrocinado pelo Facebook, Instagram ou Meta. Facebook e Instagram são marcas registradas da Meta Platforms, Inc.</p>
+  </section>
+  <footer class="foot">
+    <span>© <span id="ano">2026</span> WeScale · <span class="ph">[razão social e CNPJ]</span></span>
+    <a href="#" class="ph">[Política de Privacidade]</a>
+    <a href="#" class="ph">[Termos de Uso]</a>
+  </footer>
+
+</div>
+
+<div class="barra" id="barra" aria-hidden="true">
+  <div class="barra-in">
+    <p>Funil de webinar pronto em <span class="ph">[X]</span> dias. Vagas limitadas.</p>
+    <a class="cta" href="#aplicar">Aplicar agora</a>
+  </div>
+</div>
+
+<button class="ph-cont" id="phCont" type="button" hidden></button>
+
+<script>
+(function () {
+  var CONFIG = {
+    WEBHOOK_URL: '',          // PREENCHER: URL que recebe o POST (JSON) com a aplicação
+    OBRIGADO_URL: '',         // PREENCHER: ex.: '/wescale/obrigado/'  (vazio = mostra a mensagem na própria página)
+    WHATSAPP: '',             // PREENCHER: ex.: '5511999999999'  (alternativa se o envio falhar)
+    FORM_NAME: 'WeScale · Aplicação Webinar Pronto'
+  };
+
+  document.getElementById('ano').textContent = new Date().getFullYear();
+
+  // ---------- Contador de espaços para preencher ----------
+  var phs = document.querySelectorAll('.ph, .ph-box'), cont = document.getElementById('phCont'), iPh = 0;
+  if (phs.length) {
+    cont.hidden = false;
+    cont.textContent = phs.length + ' espaços para preencher →';
+    cont.title = 'Clique para ir ao próximo espaço para preencher';
+    cont.onclick = function () { phs[iPh % phs.length].scrollIntoView({ behavior: 'smooth', block: 'center' }); iPh++; };
+  }
+
+  // ---------- Barra fixa: aparece depois do topo, some no formulário ----------
+  var barra = document.getElementById('barra'), hero = document.querySelector('.hero'), aplicar = document.getElementById('aplicar');
+  var heroOn = true, formOn = false, enviada = false;
+  function barraAtualiza() {
+    var on = !heroOn && !formOn && !enviada;
+    barra.classList.toggle('on', on); barra.setAttribute('aria-hidden', on ? 'false' : 'true');
+  }
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(function (e) { heroOn = e[0].isIntersecting; barraAtualiza(); }).observe(hero);
+    new IntersectionObserver(function (e) { formOn = e[0].isIntersecting; barraAtualiza(); }, { threshold: 0.05 }).observe(aplicar);
+  }
+
+  // ---------- Formulário ----------
+  var form = document.getElementById('form'), msg = document.getElementById('msg'), btn = document.getElementById('enviar');
+  var par = new URLSearchParams(location.search);
+  var tel = document.getElementById('whatsapp');
+
+  tel.addEventListener('input', function () {
+    var d = tel.value.replace(/\D/g, '').slice(0, 11);
+    if (d.length > 10) tel.value = '(' + d.slice(0, 2) + ') ' + d.slice(2, 7) + '-' + d.slice(7);
+    else if (d.length > 6) tel.value = '(' + d.slice(0, 2) + ') ' + d.slice(2, 6) + '-' + d.slice(6);
+    else if (d.length > 2) tel.value = '(' + d.slice(0, 2) + ') ' + d.slice(2);
+    else tel.value = d;
+  });
+
+  function valido(el) {
+    var v = (el.value || '').trim();
+    if (el.id === 'email') return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v);
+    if (el.id === 'whatsapp') return v.replace(/\D/g, '').length >= 10;
+    if (el.id === 'nome') return v.split(/\s+/).length >= 1 && v.length >= 3;
+    return v.length > 0;
+  }
+  form.querySelectorAll('[required]').forEach(function (el) {
+    el.addEventListener('blur', function () { el.closest('.f').classList.toggle('bad', !valido(el)); });
+    el.addEventListener('input', function () { if (valido(el)) el.closest('.f').classList.remove('bad'); });
+  });
+
+  function mostra(tipo, html) { msg.className = 'msg on ' + tipo; msg.innerHTML = html; }
+
+  form.addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    var primeiroErro = null;
+    form.querySelectorAll('[required]').forEach(function (el) {
+      var ok = valido(el); el.closest('.f').classList.toggle('bad', !ok);
+      if (!ok && !primeiroErro) primeiroErro = el;
+    });
+    if (primeiroErro) { primeiroErro.focus(); return; }
+
+    var dados = {};
+    new FormData(form).forEach(function (v, k) { dados[k] = String(v).trim(); });
+    dados.whatsapp = '55' + dados.whatsapp.replace(/\D/g, '');
+    ['utm_source','utm_medium','utm_campaign','utm_content','utm_term','fbclid','gclid'].forEach(function (k) { var v = par.get(k); if (v) dados[k] = v; });
+    dados.form_name = CONFIG.FORM_NAME;
+    dados.landing_page = location.href;
+    dados.referrer = document.referrer || '';
+    dados.enviado_em = new Date().toISOString();
+
+    if (!CONFIG.WEBHOOK_URL) {
+      mostra('erro', '<b>Formulário ainda não conectado.</b> Configure <code>CONFIG.WEBHOOK_URL</code> no código da página.');
+      console.log('Aplicação (não enviada, sem webhook):', dados);
+      return;
+    }
+
+    btn.disabled = true; btn.textContent = 'Enviando…';
+    fetch(CONFIG.WEBHOOK_URL, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(dados) })
+      .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); })
+      .then(function () {
+        enviada = true; barraAtualiza();
+        try { window.dataLayer = window.dataLayer || []; window.dataLayer.push({ event: 'aplicacao_enviada', faturamento: dados.faturamento, ticket: dados.ticket }); } catch (e) {}
+        try { if (window.fbq) fbq('track', 'Lead', { content_name: CONFIG.FORM_NAME }); } catch (e) {}
+        if (CONFIG.OBRIGADO_URL) { location.href = CONFIG.OBRIGADO_URL + location.search; return; }
+        form.querySelectorAll('.f').forEach(function (f) { f.style.display = 'none'; });
+        btn.style.display = 'none';
+        mostra('ok', '<b>Aplicação recebida!</b> Se o seu perfil fizer sentido, o nosso time entra em contato pelo WhatsApp em breve.');
+      })
+      .catch(function () {
+        btn.disabled = false; btn.textContent = 'Enviar aplicação';
+        var wa = CONFIG.WHATSAPP ? ' Ou <a href="https://wa.me/' + CONFIG.WHATSAPP + '" target="_blank" rel="noopener">fale com a gente no WhatsApp</a>.' : '';
+        mostra('erro', 'Não conseguimos enviar agora. Confira sua conexão e tente de novo.' + wa);
+      });
+  });
+})();
+</script>
+</body>
+</html>
